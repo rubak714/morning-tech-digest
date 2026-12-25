@@ -1,0 +1,51 @@
+name: Morning digest
+
+on:
+  schedule:
+    # 07:17 in Berlin, summer and winter. Runs on the hour are delayed more often.
+    - cron: "17 7 * * *"
+      timezone: "Europe/Berlin"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the digest in the log, send nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # to commit state/seen.json
+
+concurrency:
+  group: digest
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Preview
+        if: inputs.dry_run
+        run: python digest.py --dry-run
+
+      - name: Send
+        if: ${{ !inputs.dry_run }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python digest.py
+
+      - name: Remember sent stories
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git add state/seen.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remember stories sent today"
+          git pull --rebase
+          git push

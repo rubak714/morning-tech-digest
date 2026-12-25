@@ -1,0 +1,190 @@
+import io
+import json
+import sys
+import urllib.error
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+import digest
+
+TODAY = date(2026, 1, 5)
+CONFIG = {
+    "keywords": ["AI", "LLM", "C++", "machine learning"],
+    "max_matches": 2,
+    "top_picks": 1,
+    "scan": 50,
+    "remember_days": 30,
+    "timezone": "Europe/Berlin",
+}
+
+
+def story(id, title="A story", **extra):
+    return {"id": id, "type": "story", "title": title, "score": 10, "descendants": 2,
+            "url": f"https://www.example.com/{id}"} | extra
+
+
+def http_error(code, body=None):
+    return urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(json.dumps(body or {}).encode()))
+
+
+@pytest.fixture
+def network(monkeypatch):
+    """Replace urlopen with a list of replies: a value is returned, an exception raised."""
+    replies, calls = [], []
+
+    def urlopen(request, timeout):
+        calls.append(request)
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return io.BytesIO(json.dumps(reply).encode())
+
+    monkeypatch.setattr(digest.urllib.request, "urlopen", urlopen)
+    return replies, calls
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("New AI model", True),
+    ("ai: a history", True),
+    ("They said no", False),
+    ("Running LLMs at home", True),
+    ("Modern C++ tips", True),
+    ("Machine Learning for all", True),
+    ("A machine for learning", False),
+])
+def test_keywords_match_whole_words(title, expected):
+    assert bool(digest.keyword_pattern(CONFIG["keywords"]).search(title)) is expected
+
+
+def test_pick_ranks_matches_limits_both_lists_and_skips_seen():
+    stories = [story(1, "Boats"), story(2, "AI one", score=5), story(3, "AI two", score=90),
+               story(4, "AI three", score=50), story(5, "AI sent", score=999), story(6, "Cars")]
+    matches, picks = digest.pick(stories, CONFIG, {"5": "2026-01-04"})
+    assert [s["id"] for s in matches] == [3, 4]
+    assert [s["id"] for s in picks] == [1]
+
+
+def test_no_keywords_still_sends_top_stories():
+    assert digest.pick([story(1)], CONFIG | {"keywords": []}, {}) == ([], [story(1)])
+
+
+def test_fetch_drops_jobs_dead_deleted_and_missing(monkeypatch):
+    items = {1: story(1), 2: story(2, type="job"), 3: story(3, dead=True),
+             4: {"id": 4, "type": "story", "deleted": True}, 5: None, 6: story(6)}
+
+    def fake(url):
+        return list(items) if "topstories" in url else items[int(url.split("/")[-1][:-5])]
+
+    monkeypatch.setattr(digest, "request_json", fake)
+    assert [s["id"] for s in digest.fetch_stories(6)] == [1, 6]
+
+
+def test_title_and_url_are_escaped():
+    text = digest.story_html(1, story(1, "<b> & co", url='https://x.com/?a=1&b="2"'))
+    assert "&lt;b&gt; &amp; co" in text
+    assert 'href="https://x.com/?a=1&amp;b=&quot;2&quot;"' in text
+
+
+def test_ask_hn_links_to_discussion():
+    ask = story(7)
+    del ask["url"]
+    assert digest.story_html(1, ask).count("item?id=7") == 2
+
+
+def test_empty_digest_says_so():
+    assert "No new stories" in digest.build_blocks([], [], TODAY)[-1]
+
+
+def test_long_digest_splits_between_stories():
+    blocks = [str(i) * 40 for i in range(5)]
+    messages = digest.split_messages(blocks, limit=100)
+    assert all(len(m) <= 100 for m in messages)
+    assert "\n\n".join(messages) == "\n\n".join(blocks)
+
+
+def test_plain_text_has_links_and_no_tags():
+    text = digest.to_plain_text(digest.story_html(1, story(1, "R&D")))
+    assert text == "1. R&D\nhttps://www.example.com/1\n10 points · 2 comments · example.com"
+
+
+def test_seen_round_trip_forgets_old_entries(tmp_path):
+    path = tmp_path / "state" / "seen.json"
+    digest.save_seen(path, {"1": "2025-11-01"}, [story(2)], TODAY)
+    assert digest.load_seen(path, TODAY, 30) == {"2": "2026-01-05"}
+
+
+def test_rate_limit_waits_as_long_as_telegram_asks(network):
+    replies, _ = network
+    replies += [http_error(429, {"parameters": {"retry_after": 7}}), {"ok": True}]
+    waits = []
+    assert digest.request_json("https://h/x", {"a": 1}, sleep=waits.append) == {"ok": True}
+    assert waits == [7]
+
+
+def test_dropped_connection_retries_get_but_not_post(network):
+    replies, calls = network
+    replies += [TimeoutError("slow"), [1]]
+    assert digest.request_json("https://h/x", sleep=lambda _: None) == [1]
+    replies.append(TimeoutError("slow"))
+    with pytest.raises(digest.DigestError):
+        digest.request_json("https://h/x", {"a": 1}, sleep=lambda _: None)
+    assert len(calls) == 3
+
+
+def test_errors_never_contain_the_token(network):
+    network[0].append(http_error(401, {"description": "Unauthorized"}))
+    with pytest.raises(digest.DigestError) as error:
+        digest.send("123:SECRET", "1", "hi")
+    assert "Unauthorized" in str(error.value)
+    assert "SECRET" not in str(error.value)
+
+
+@pytest.fixture
+def secrets(monkeypatch):
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+
+
+def test_run_sends_once_then_remembers(monkeypatch, tmp_path, secrets):
+    sent = []
+    monkeypatch.setattr(digest, "fetch_stories", lambda n: [story(1, "AI news")])
+    monkeypatch.setattr(digest, "send", lambda token, chat, text: sent.append(text))
+    path = tmp_path / "seen.json"
+    digest.run(False, CONFIG, path)
+    digest.run(False, CONFIG, path)
+    assert "AI news" in sent[0]
+    assert "AI news" not in sent[1]
+
+
+def test_failed_send_is_not_remembered(monkeypatch, tmp_path, secrets):
+    def fail(*args):
+        raise digest.DigestError("down")
+
+    monkeypatch.setattr(digest, "fetch_stories", lambda n: [story(1)])
+    monkeypatch.setattr(digest, "send", fail)
+    with pytest.raises(digest.DigestError):
+        digest.run(False, CONFIG, tmp_path / "seen.json")
+    assert not (tmp_path / "seen.json").exists()
+
+
+def test_dry_run_needs_no_secrets_and_saves_nothing(monkeypatch, tmp_path, capsys):
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.setattr(digest, "fetch_stories", lambda n: [story(1, "AI news")])
+    digest.run(True, CONFIG, tmp_path / "seen.json")
+    assert "AI news" in capsys.readouterr().out
+    assert not (tmp_path / "seen.json").exists()
+
+
+def test_missing_secrets_give_a_clear_error(monkeypatch, tmp_path):
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    with pytest.raises(digest.DigestError, match="TELEGRAM_BOT_TOKEN"):
+        digest.run(False, CONFIG, tmp_path / "seen.json")
+
+
+def test_find_chats(monkeypatch):
+    updates = {"result": [{"message": {"chat": {"id": 5, "first_name": "Sam"}}}, {"poll": {}}]}
+    monkeypatch.setattr(digest, "request_json", lambda url: updates)
+    assert digest.find_chats("t") == {5: "Sam"}
