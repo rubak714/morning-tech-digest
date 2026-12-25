@@ -95,14 +95,7 @@ def test_ask_hn_links_to_discussion():
 
 
 def test_empty_digest_says_so():
-    assert "No new stories" in digest.build_blocks([], [], TODAY)[-1]
-
-
-def test_long_digest_splits_between_stories():
-    blocks = [str(i) * 40 for i in range(5)]
-    messages = digest.split_messages(blocks, limit=100)
-    assert all(len(m) <= 100 for m in messages)
-    assert "\n\n".join(messages) == "\n\n".join(blocks)
+    assert "No new stories" in digest.build_message([], [], TODAY)
 
 
 def test_plain_text_has_links_and_no_tags():

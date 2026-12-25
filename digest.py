@@ -27,7 +27,6 @@ ROOT = Path(__file__).parent
 HN_API = "https://hacker-news.firebaseio.com/v0"
 HN_ITEM = "https://news.ycombinator.com/item?id={}"
 TELEGRAM_API = "https://api.telegram.org/bot{}/{}"
-TELEGRAM_LIMIT = 4096  # characters per message
 ATTEMPTS = 4
 
 
@@ -68,10 +67,9 @@ def request_json(url, payload=None, sleep=time.sleep):
 
 def _json_or_empty(response):
     try:
-        body = json.load(response)
+        return json.load(response)
     except (OSError, ValueError):
         return {}
-    return body if isinstance(body, dict) else {}
 
 
 # --- Picking stories --------------------------------------------------------
@@ -133,8 +131,8 @@ def story_html(number, story):
     )
 
 
-def build_blocks(matches, picks, today):
-    """Return the digest as blocks of Telegram HTML that must not be cut in half."""
+def build_message(matches, picks, today):
+    """Return the digest as Telegram HTML."""
     blocks = [f"<b>Morning Tech Digest</b>\n{today:%A}, {today.day} {today:%B %Y}"]
     number = 1
     for heading, stories in (("Your topics", matches), ("Also on the front page", picks)):
@@ -144,18 +142,7 @@ def build_blocks(matches, picks, today):
             number += 1
     if number == 1:
         blocks.append("No new stories matched your topics today.")
-    return blocks
-
-
-def split_messages(blocks, limit=TELEGRAM_LIMIT):
-    """Join blocks into as few messages as possible, each within the limit."""
-    messages = []
-    for block in blocks:
-        if messages and len(messages[-1]) + 2 + len(block) <= limit:
-            messages[-1] += "\n\n" + block
-        else:
-            messages.append(block)
-    return messages
+    return "\n\n".join(blocks)
 
 
 def to_plain_text(message):
@@ -201,7 +188,7 @@ def find_chats(token):
     """Return {chat id: name} for everyone who has messaged the bot recently."""
     updates = request_json(TELEGRAM_API.format(token, "getUpdates"))["result"]
     chats = [u["message"]["chat"] for u in updates if "message" in u]
-    return {c["id"]: c.get("title") or c.get("first_name") or "unnamed" for c in chats}
+    return {c["id"]: c.get("title") or c.get("first_name") for c in chats}
 
 
 def print_chat_id():
@@ -238,13 +225,12 @@ def run(dry_run, config, state_path):
     seen = load_seen(state_path, today, config["remember_days"])
     stories = fetch_stories(config["scan"])
     matches, picks = pick(stories, config, seen)
-    messages = split_messages(build_blocks(matches, picks, today))
+    message = build_message(matches, picks, today)
 
     if dry_run:
-        print("\n\n".join(to_plain_text(m) for m in messages))
+        print(to_plain_text(message))
         return
-    for message in messages:
-        send(token, chat_id, message)
+    send(token, chat_id, message)
     save_seen(state_path, seen, matches + picks, today)
     print(
         f"Stories checked: {len(stories)}. "
