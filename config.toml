@@ -12,7 +12,7 @@ keywords = [
 ]
 
 max_matches = 7        # most stories to show under "Your topics"
-top_picks = 3          # biggest other stories to add; 0 sends only keyword matches
+top_picks = 3          # highest-placed other stories to add; 0 sends only keyword matches
 scan = 150             # how many of the top stories to search for matches (up to 500)
 remember_days = 30     # do not send the same story again within this many days
 timezone = "Europe/Berlin"  # used for the date in the heading

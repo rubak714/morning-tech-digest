@@ -2,10 +2,12 @@
 
 A Telegram message every morning with the Hacker News stories that match your interests. It runs on GitHub Actions, so there is no server to look after, and it uses only the Python standard library.
 
+![A real digest printed by the dry run](docs/dry-run.png)
+
 ## What it does
 
 - Checks the top 150 Hacker News stories and picks those whose titles match your keywords, highest score first.
-- Adds the biggest other stories, so you still see major news outside your topics.
+- Adds the three highest-placed other stories, so you still see major news outside your topics.
 - Never sends the same story twice within 30 days.
 - Links each story and its discussion, with points, comment count and source.
 - Runs at 07:17 Berlin time in summer and winter.
