@@ -181,3 +181,12 @@ def test_find_chats(monkeypatch):
     updates = {"result": [{"message": {"chat": {"id": 5, "first_name": "Sam"}}}, {"poll": {}}]}
     monkeypatch.setattr(digest, "request_json", lambda url: updates)
     assert digest.find_chats("t") == {5: "Sam"}
+
+
+def shipped_config():
+    return digest.tomllib.loads((digest.ROOT / "config.toml").read_text(encoding="utf-8"))
+
+
+def test_shipped_keywords_find_ai_written_with_dots():
+    title = "A New A.I. Find in a 1968 Photo from Space"
+    assert digest.keyword_pattern(shipped_config()["keywords"]).search(title)
