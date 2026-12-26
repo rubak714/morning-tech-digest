@@ -190,8 +190,9 @@ def shipped_config():
 
 
 def test_shipped_keywords_find_ai_written_with_dots():
-    by_topic, _ = digest.pick([story(1, "A New A.I. Find in a 1968 Photo")], shipped_config(), {})
-    assert len(by_topic["AI"]) == 1
+    title = "A New A.I. Find in a 1968 Photo"
+    by_topic, _ = digest.pick([story(1, title)], shipped_config(), {})
+    assert len(by_topic["🤖 AI"]) == 1
 
 
 def test_story_goes_to_the_first_matching_topic():
