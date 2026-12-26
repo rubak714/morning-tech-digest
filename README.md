@@ -23,19 +23,18 @@ without a server and for 0 €.
 > chat so far. An AI assistant wrote most of this project, and I say
 > [exactly which parts](docs/AI_ASSISTANCE.md).
 
-## 👋 Hi, I am Rubaiya
+## 🧭 The problem
 
-I am a Master's graduate in IT, based in Germany, and I am into machine learning and IT infrastructure. I picked this project from a list of coding projects you can finish in a weekend, then asked for more than the basic version.
+Hacker News has 500 top stories at any time. Most of them are not for me, and the interesting ones are
+easy to miss:
 
-> **To be clear from the start:** Claude, an AI assistant, wrote the code, the tests and the first draft of this page. [Who did what](#-how-this-was-built-honestly) is below.
+- **Too much:** on the day I use as a sample, 41 of the top 150 stories were on my topics.
+- **Too loud:** AI had so many popular stories that it pushed everything else away.
+- **Too often the same:** a popular story stays on top for days.
 
-## 🧰 What it does
+**Goals:** one message in the morning, a few stories for every topic, nothing twice, and no server.
 
-- Picks stories whose titles match your keywords, highest score first.
-- Adds the three highest-placed other stories, so big news outside your topics still gets through.
-- Never sends the same story twice within 30 days.
-- Links each story and its discussion, with points, comments and source.
-- Is scheduled for 07:17 Berlin time, summer and winter.
+**Not a goal:** reading or summarising the articles, or sending news all day.
 
 ## 🧩 How it works
 
