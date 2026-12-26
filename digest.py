@@ -109,9 +109,12 @@ def pick(stories, config, seen):
     patterns = {topic: keyword_pattern(words) for topic, words in config["topics"].items()}
     by_topic = {topic: [] for topic in patterns}
     others = []
+    links = set()
     for story in stories:
-        if str(story["id"]) in seen:
+        link = story.get("url", story["id"])  # the same link is sometimes posted twice
+        if str(story["id"]) in seen or link in links:
             continue
+        links.add(link)
         topic = find_topic(story["title"], patterns)
         (by_topic[topic] if topic else others).append(story)
     for topic, matches in by_topic.items():

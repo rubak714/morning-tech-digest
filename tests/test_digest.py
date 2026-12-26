@@ -204,3 +204,9 @@ def test_message_has_a_heading_only_for_topics_with_stories():
     message = digest.build_message({"AI": [story(1)], "R&D": [], "Q&A": [story(2)]}, [], TODAY)
     assert "<b>AI</b>" in message and "<b>Q&amp;A</b>" in message
     assert "R&amp;D" not in message
+
+
+def test_same_link_posted_twice_is_shown_once():
+    twice = [story(1, "AI news", url="https://x.com/a"), story(2, "AI again", url="https://x.com/a")]
+    by_topic, picks = digest.pick(twice, CONFIG, {})
+    assert [s["id"] for s in by_topic["AI"] + picks] == [1]
