@@ -2,6 +2,7 @@
 
     python digest.py --dry-run   print today's digest, send nothing
     python digest.py --sample    the same with saved stories, works offline
+    python digest.py --keywords  see which keywords find stories today
     python digest.py --chat-id   find the chat ID for your bot
     python digest.py             send it (needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID)
 """
@@ -294,6 +295,25 @@ def preview_sample(config):
     print(to_plain_text(build_message(by_topic, picks, today)))
 
 
+def count_keywords(stories, config):
+    """Return {topic: {keyword: number of titles with it}}, most useful keywords first."""
+    counts = {}
+    for topic, words in config["topics"].items():
+        hits = {}
+        for word in words:
+            pattern = keyword_pattern([word])
+            hits[word] = sum(1 for story in stories if pattern.search(story["title"]))
+        counts[topic] = dict(sorted(hits.items(), key=lambda item: item[1], reverse=True))
+    return counts
+
+
+def print_keywords(stories, config):
+    for topic, hits in count_keywords(stories, config).items():
+        print(f"\n{topic}")
+        for word, count in hits.items():
+            print(f"{count:4}  {word}")
+
+
 def run(dry_run, config, state_path, once_a_day=False):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -329,6 +349,7 @@ def main():
     parser = argparse.ArgumentParser(description="Send a Hacker News digest to Telegram.")
     parser.add_argument("--dry-run", action="store_true", help="print the digest, send nothing")
     parser.add_argument("--chat-id", action="store_true", help="find the chat ID for your bot")
+    parser.add_argument("--keywords", action="store_true", help="count how often each one hits")
     parser.add_argument("--once-a-day", action="store_true", help="do nothing if sent today")
     parser.add_argument("--sample", action="store_true", help="preview saved stories, offline")
     args = parser.parse_args()
@@ -338,7 +359,10 @@ def main():
             print_chat_id()
             return
         config = load_config(ROOT / "config.toml")
-        if args.sample:
+        if args.keywords:
+            stories = load_sample()[1] if args.sample else fetch_stories(config["scan"])
+            print_keywords(stories[: config["scan"]], config)
+        elif args.sample:
             preview_sample(config)
         else:
             run(args.dry_run, config, ROOT / "state" / "seen.json", args.once_a_day)

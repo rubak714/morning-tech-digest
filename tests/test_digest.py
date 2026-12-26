@@ -314,3 +314,10 @@ def test_sample_works_offline_and_covers_several_topics(network, capsys):
     assert "26 December 2026" in text
     assert "🤖 AI" in text and "🖥️ Infrastructure and security" in text
     assert network[1] == []  # nothing was downloaded
+
+
+def test_keyword_counts_put_the_useful_ones_first():
+    stories = [story(1, "LLM one"), story(2, "LLMs and AI"), story(3, "Boats")]
+    counts = digest.count_keywords(stories, CONFIG)
+    assert list(counts["AI"].items()) == [("LLM", 2), ("AI", 1), ("machine learning", 0)]
+    assert counts["Code"] == {"C++": 0}
