@@ -4,6 +4,7 @@
     python dashboard.py --sample   saved stories, works offline
 """
 
+import html
 import sys
 
 import digest
@@ -29,6 +30,19 @@ section { background: var(--card); border: 1px solid var(--line); border-radius:
 .tile b { display: block; font-size: 38px; line-height: 1.2; }
 .half { grid-column: span 2; }
 .wide { grid-column: 1 / -1; }
+.row { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 12px;
+  margin-top: 12px; }
+.bar { display: flex; align-items: center; gap: 2px; padding-right: 34px; }
+.bar i { height: 20px; }
+.bar i:last-of-type { border-radius: 0 4px 4px 0; }
+.bar em { font-style: normal; font-weight: 600; margin-left: 6px; }
+.c1 { --hue: var(--c1); } .c2 { --hue: var(--c2); }
+.c3 { --hue: var(--c3); } .c4 { --hue: var(--c4); }
+.in { background: var(--hue, var(--soft)); }
+.out { background: color-mix(in srgb, var(--hue, var(--soft)) 35%, var(--card)); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; color: var(--soft); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+  margin-right: 6px; }
 @media (max-width: 760px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .half { grid-column: 1 / -1; } }
 """
@@ -50,11 +64,40 @@ def tiles(front_page, matched, sent):
     ]
 
 
+def legend(*entries):
+    keys = "".join(f"<span><i class={css}></i>{text}</span>" for css, text in entries)
+    return f'<div class="legend">{keys}</div>'
+
+
+def topic_bars(matched, sent):
+    """One bar per topic: the strong part is in the digest, the pale part was left out."""
+    most = max(1, *map(len, matched.values()))
+    rows = []
+    for number, (topic, stories) in enumerate(matched.items(), start=1):
+        name, chosen, left = html.escape(topic), len(sent[topic]), len(stories) - len(sent[topic])
+        parts = "".join(
+            f'<i class="{css}" style="width:{count / most:.1%}" title="{name}: {count} {what}"></i>'
+            for css, count, what in (("in", chosen, "in the digest"), ("out", left, "left out"))
+            if count
+        )
+        rows.append(
+            f'<div class="row c{number}"><span>{name}</span>'
+            f'<div class="bar">{parts}<em>{len(stories)}</em></div></div>'
+        )
+    key = legend(("in", "in the digest"), ("out", "left out"))
+    return (
+        '<section class="half"><h2>What each topic found</h2>'
+        f"<p>Stories per topic among today's top stories</p>{key}"
+        + "".join(rows)
+        + "</section>"
+    )
+
+
 def build_page(front_page, config, today):
     everything = config | {"max_per_topic": len(front_page)}
     matched, _ = digest.pick(front_page, everything, seen={})
     sent, _ = digest.pick(front_page, config, seen={})
-    cards = tiles(front_page, matched, sent)
+    cards = [*tiles(front_page, matched, sent), topic_bars(matched, sent)]
     return f"""<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">

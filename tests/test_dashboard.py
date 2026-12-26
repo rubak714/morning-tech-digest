@@ -15,3 +15,8 @@ def page():
 def test_tiles_show_the_counts(page):
     assert "<p>Stories read</p><b>150</b>" in page
     assert "<p>Topics with news</p><b>3 of 4</b>" in page
+
+
+def test_topic_bar_separates_sent_and_left_out(page):
+    assert "🤖 AI: 3 in the digest" in page
+    assert "🤖 AI: 23 left out" in page
