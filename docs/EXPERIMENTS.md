@@ -1,6 +1,6 @@
 # 🔬 Experiments
 
-I wanted settings that rest on numbers and not on a feeling. The tables on this page are written by
+The settings should rest on numbers and not on a feeling. The tables on this page are written by
 [`experiments/questions.py`](../experiments/questions.py) from
 [499 saved stories](../data/README.md), nobody types them. A test fails when a table and the code no
 longer agree. One day of stories is a small sample, so the numbers show a direction and no law.

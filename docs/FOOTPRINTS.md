@@ -18,7 +18,7 @@ experiments and wrote this page from the records of the project. My own runs are
 |---|---|---|
 | 0️⃣ **The zero that made no sense** | no story about open source that day | three stories wrote it with a hyphen |
 | 🌅 **The morning without a run** | a correct schedule and green tests | GitHub had not started anything |
-| 🙈 **The blind ruler** | "39 hidden words" | 42, because two mistakes cancelled each other out |
+| 🙈 **The blind ruler** | "39 hidden words" | 42, because three stories with a hyphen were subtracted by mistake |
 | 🧱 **One brick, no house** | 149 good downloads | the one that failed stopped the whole digest |
 
 All of them: [defects](DEFECTS.md)
@@ -40,4 +40,4 @@ All of them: [defects](DEFECTS.md)
 | to go further than the guide | topics, memory, experiments and the dashboard came on top of the basic version |
 | to follow [guidelines for simple code](../CLAUDE.md) | code for splitting long messages was removed, because a digest of this size never needs it |
 | to say honestly who did what | the [AI assistance page](AI_ASSISTANCE.md) |
-| to be the only contributor | the memory moved to its own branch, so that no robot commits to `main` |
+| for diagrams, a dashboard and a place for proof | the [architecture](ARCHITECTURE.md), the dashboard and [my runs](MY_RUNS.md) |
