@@ -50,3 +50,19 @@ stories are rare, and most days there will be none.
 
 Then AI takes seven of nine places, and Python and data disappear completely. This is why every topic
 has its own three places. **The price:** some popular AI stories stay out of the digest.
+
+## How many stories should it download at the same time?
+
+Measured by [`experiments/download_speed.py`](../experiments/download_speed.py) on 26 December 2026, on
+one cloud computer. One by one was measured once, the others are the median of three rounds.
+
+| Downloads at the same time | Seconds for 150 stories |
+| --- | --- |
+| 1 | 26.8 |
+| 5 | 4.8 |
+| 10 | 2.2 |
+| **20** (used) | 1.3 |
+| 40 | 0.7 |
+
+I stay at 20. Saving another half second once a day is no reason to send a free service twice as many
+requests at once.
