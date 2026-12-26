@@ -14,3 +14,9 @@ Every decision costs something. This page says what.
 - **Why:** it costs nothing for a public repository, and there is no machine to look after.
 - **The price:** GitHub promises no exact time. On 26 December 2026, the first planned morning, no run
   appeared at all. Since then a second attempt is planned for 08:47.
+
+## 3. A fixed number of places for each topic
+
+- **Instead of:** the stories with the most points.
+- **Why:** AI took [seven of nine places](EXPERIMENTS.md#why-not-simply-send-the-stories-with-the-most-points).
+- **The price:** some very popular stories stay out.
