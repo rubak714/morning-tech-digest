@@ -71,15 +71,16 @@ python dashboard.py             # writes dashboard.html, open it in a browser
 
 ## 📬 Get it on Telegram
 
-1. In Telegram, message [@BotFather](https://t.me/BotFather), send `/newbot` and follow the prompts. It gives you a bot token. Treat it like a password.
+1. In Telegram, message [@BotFather](https://t.me/BotFather), send `/newbot` and follow the prompts. It
+   gives you a bot token. Treat it like a password.
 2. Open your new bot and send it any message.
 3. Run `python digest.py --chat-id` and paste the token when asked. It prints your chat ID.
-4. In your GitHub repository, open **Settings > Secrets and variables > Actions** and add two repository secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+4. In your GitHub repository, open **Settings > Secrets and variables > Actions** and add two repository
+   secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
 5. Open **Actions > Morning digest > Run workflow** to send the first one now.
 
-If you forked the repository, enable workflows in the **Actions** tab first.
-
-**Make it yours:** change the keywords and the number of stories in [`config.toml`](config.toml). Change the time in [`.github/workflows/digest.yml`](.github/workflows/digest.yml).
+In your own copy, enable workflows in the **Actions** tab first. Until the secrets are saved, every run is a preview
+with a warning. If something does not work: [troubleshooting](docs/TROUBLESHOOTING.md)
 
 ## ✅ Tests
 
