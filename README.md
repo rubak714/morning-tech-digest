@@ -98,6 +98,21 @@ python digest.py --keywords
 
 </details>
 
+## 📊 Results
+
+Measured with 499 real stories saved on 26 December 2026:
+
+| Question | Result |
+|---|---|
+| Hits that were only part of another word, like "AI" in *repair* | 42 of 179, avoided by whole words |
+| Places for AI if only points count | 7 of 9 |
+| Places for AI with a limit per topic | 3 of 9 |
+| Download of 150 stories, one by one | 26.8 s |
+| Download of 150 stories, 20 at the same time | 1.3 s |
+
+One day is a small sample, so this shows a direction and no law. All tables, and what they led to:
+[experiments](docs/EXPERIMENTS.md)
+
 ## ✅ Tests
 
 ```bash
