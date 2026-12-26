@@ -23,6 +23,17 @@ without a server and for 0 €.
 > chat so far. An AI assistant wrote most of this project, and I say
 > [exactly which parts](docs/AI_ASSISTANCE.md).
 
+⏱️ **In a hurry?** Look at the [results](#-results), the [experiments](docs/EXPERIMENTS.md) and the
+[troubleshooting tree](docs/TROUBLESHOOTING.md).
+
+| 🔎 Understand | 🚀 Use | ✅ Check |
+|---|---|---|
+| [The problem](#-the-problem) | [Start it](#-start-it) | [Results](#-results) |
+| [How it works](#-how-it-works) | [Get it on Telegram](#-get-it-on-telegram) | [Tests](#-tests) |
+| [Decisions](#-decisions-and-their-price) | [Make it yours](#-make-it-yours) | [Security](#-security) |
+| [Engineering Footprints](#-rubaiyas-engineering-footprints) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [What went wrong](#-what-went-wrong-on-the-way) |
+| [Real work](#-what-it-has-to-do-with-real-work) | [My runs](docs/MY_RUNS.md) | [Limits](#-limits-and-next-steps) |
+
 ## 🧭 The problem
 
 Hacker News has 500 top stories at any time. Most of them are not for me, and the interesting ones are
