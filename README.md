@@ -162,6 +162,16 @@ The full list: [defects](docs/DEFECTS.md)
 The bot token exists only as a GitHub secret. It never appears in an error message, and a test fails if a token is
 ever committed. More, and what to do if it leaks: [security notes](SECURITY.md)
 
+## 🏭 What it has to do with real work
+
+| In this project | In a company |
+|---|---|
+| A planned job with a second attempt that cannot run twice | nightly jobs, backups, reports |
+| Retries that respect a busy service | working with any API |
+| Secrets outside the code | password and key management |
+| A red run, a clear message, a troubleshooting tree | operations and support |
+| Settings that rest on a measurement | capacity and quality decisions |
+
 ## 🚧 Limits
 
 - GitHub can start scheduled runs late when it is busy.
