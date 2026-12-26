@@ -300,3 +300,11 @@ def test_once_a_day_sends_only_the_first_time(monkeypatch, tmp_path, secrets, ca
         digest.run(False, CONFIG, tmp_path / "seen.json", once_a_day=True)
     assert len(sent) == 1
     assert "already sent" in capsys.readouterr().out
+
+
+def test_digest_is_shown_on_the_actions_page(monkeypatch, tmp_path):
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    monkeypatch.setattr(digest, "fetch_stories", lambda n: [story(1, "AI news")])
+    digest.run(True, CONFIG, tmp_path / "seen.json")
+    assert "<b>AI</b><br>" in summary.read_text(encoding="utf-8")

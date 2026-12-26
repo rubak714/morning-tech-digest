@@ -188,6 +188,14 @@ def to_plain_text(message):
     return html.unescape(re.sub(r"<[^>]+>", "", message))
 
 
+def write_summary(message):
+    """Show the digest on the page of the GitHub Actions run."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as summary:
+            summary.write("<p>" + message.replace("\n", "<br>\n") + "</p>\n")
+
+
 # --- Remembering what was sent ----------------------------------------------
 
 
@@ -290,6 +298,7 @@ def run(dry_run, config, state_path, once_a_day=False):
     front_page = fetch_stories(config["scan"])
     by_topic, picks = pick(front_page, config, seen)
     message = build_message(by_topic, picks, today)
+    write_summary(message)
 
     if dry_run:
         print(to_plain_text(message))
