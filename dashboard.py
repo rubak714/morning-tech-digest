@@ -48,8 +48,8 @@ svg line { stroke: var(--line); }
 svg text { fill: var(--soft); font-size: 13px; }
 svg .name { fill: var(--ink); font-size: 14px; }
 svg circle { stroke: var(--card); stroke-width: 2; }
-svg .in { fill: var(--hue); }
-svg .out { fill: color-mix(in srgb, var(--hue) 35%, var(--card)); }
+svg .in { fill: var(--hue, var(--soft)); }
+svg .out { fill: color-mix(in srgb, var(--hue, var(--soft)) 35%, var(--card)); }
 .cards { display: grid; gap: 14px; margin-top: 14px;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .card { border-top: 5px solid var(--hue, var(--rest)); border-radius: 8px;
