@@ -50,17 +50,24 @@ easy to miss:
 
 One morning step by step, and what happens when something fails: [architecture](docs/ARCHITECTURE.md)
 
-## 🚀 Try it in a minute
+## 🚀 Start it
 
-You need Python 3.11 or newer. There is nothing else to install, and no bot is needed for this part.
+It needs Python 3.11 or newer and nothing else. No bot and no account are needed for this part.
 
 ```bash
 git clone https://github.com/rubak714/morning-tech-digest.git
 cd morning-tech-digest
-python digest.py --dry-run
+python digest.py --sample       # saved stories, works offline
+python digest.py --dry-run      # the stories of right now, sends nothing
+python dashboard.py             # writes dashboard.html, open it in a browser
 ```
 
-This prints today's digest and sends nothing.
+<details>
+<summary>📸 This is what the preview prints</summary>
+
+![A digest with four AI, infrastructure, Python and front page sections in the terminal](docs/screenshots/digest.png)
+
+</details>
 
 ## 📬 Get it on Telegram
 
