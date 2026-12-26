@@ -11,3 +11,20 @@ Real defects of this project. Before each one was found, everything looked fine.
 | `backdoor` did not find *backdoored* | comparing two ways of searching | both forms are in the list |
 | The same link appeared twice when two people had posted it | two pairs among 499 stories | a link is shown once |
 | AI filled seven of nine places | [an experiment](EXPERIMENTS.md#why-not-simply-send-the-stories-with-the-most-points) | every topic has its own places |
+
+## In running every morning
+
+| Defect | How it was found | What changed |
+|---|---|---|
+| The first planned morning run, on 26 December 2026, never appeared | looking at the list of runs | a second attempt at 08:47 that cannot send twice |
+| One story that failed to load stopped the whole digest | asking what happens if one of 150 downloads fails | that story is skipped, and the log says so |
+| A damaged memory file stopped every later run | cutting the file in half on purpose | it starts again with an empty memory |
+| A misspelled setting ended in a Python error message | misspelling one on purpose | the message names the setting |
+| The daily memory commits would have made a robot a contributor | reading the first workflow again | the memory has [its own branch](DECISIONS.md#5-the-memory-lives-on-its-own-branch) |
+
+## In measuring
+
+| Defect | How it was found | What changed |
+|---|---|---|
+| The first version of the keyword experiment reported 39 hidden words instead of 42 | the printed list was longer than the number | hidden words are counted one by one, not by subtracting two totals |
+| One line of the dashboard worked on Python 3.13 and not on 3.11 | the style check, before it was committed | the tests run on both versions |
