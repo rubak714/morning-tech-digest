@@ -50,6 +50,15 @@ svg .name { fill: var(--ink); font-size: 14px; }
 svg circle { stroke: var(--card); stroke-width: 2; }
 svg .in { fill: var(--hue); }
 svg .out { fill: color-mix(in srgb, var(--hue) 35%, var(--card)); }
+.cards { display: grid; gap: 14px; margin-top: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { border-top: 5px solid var(--hue, var(--rest)); border-radius: 8px;
+  background: var(--page); padding: 12px 14px; }
+h3 { margin: 0 0 8px; font-size: 15px; }
+ol { margin: 0; padding-left: 18px; }
+li { margin-bottom: 9px; }
+small { color: var(--soft); }
+a { color: inherit; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; color: var(--soft); }
 .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px;
   margin-right: 6px; }
@@ -156,15 +165,38 @@ def points_plot(matched, sent):
     )
 
 
+def digest_cards(sent, picks):
+    """The digest itself, with one coloured card per topic."""
+    cards = []
+    groups = [*sent.items(), ("Also on the front page", picks)]
+    for number, (topic, stories) in enumerate(groups, start=1):
+        items = ""
+        for story in stories:
+            link = html.escape(story.get("url") or digest.HN_ITEM.format(story["id"]))
+            points = digest.plural(story["score"], "point")
+            comments = digest.plural(story.get("descendants", 0), "comment")
+            items += f'<li><a href="{link}">{html.escape(story["title"])}</a><br>'
+            items += f"<small>{points}, {comments}</small></li>"
+        if items:
+            css = f"c{number}" if topic in sent else "rest"
+            heading = f"<h3>{html.escape(topic)}</h3>"
+            cards.append(f'<div class="card {css}">{heading}<ol>{items}</ol></div>')
+    return (
+        '<section class="wide"><h2>The digest</h2><p>What the Telegram message contains</p>'
+        f'<div class="cards">{"".join(cards)}</div></section>'
+    )
+
+
 def build_page(front_page, config, today):
     everything = config | {"max_per_topic": len(front_page)}
     matched, _ = digest.pick(front_page, everything, seen={})
-    sent, _ = digest.pick(front_page, config, seen={})
+    sent, picks = digest.pick(front_page, config, seen={})
     cards = [
         *tiles(front_page, matched, sent),
         topic_bars(matched, sent),
         keyword_bars(front_page, config),
         points_plot(matched, sent),
+        digest_cards(sent, picks),
     ]
     return f"""<!DOCTYPE html>
 <html lang="en">

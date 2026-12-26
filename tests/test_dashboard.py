@@ -31,3 +31,15 @@ def test_every_matching_story_is_one_dot(page):
     everything = CONFIG | {"max_per_topic": 150}
     matched, _ = digest.pick(STORIES[:150], everything, seen={})
     assert page.count("<circle") == sum(map(len, matched.values()))
+
+
+def test_titles_cannot_break_the_page():
+    evil = {"id": 1, "title": "<script>AI</script>", "score": 5, "url": 'https://x.com/"><b>'}
+    page = dashboard.build_page([evil], CONFIG, DAY)
+    assert "<script>" not in page
+    assert '"><b>' not in page
+
+
+def test_empty_front_page_topics_do_not_crash():
+    boring = {"id": 1, "title": "Boats", "score": 5}
+    assert "Boats" in dashboard.build_page([boring], CONFIG, DAY)
