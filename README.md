@@ -113,14 +113,16 @@ Measured with 499 real stories saved on 26 December 2026:
 One day is a small sample, so this shows a direction and no law. All tables, and what they led to:
 [experiments](docs/EXPERIMENTS.md)
 
-## ✅ Tests
+## 🧪 Tests
 
 ```bash
-pip install pytest
+pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-There are 23 tests. They use fake responses, so they need no network and no bot.
+More than 60 tests check the choice of stories, retries, settings, memory, dashboard and even the links on
+this page. They need no network and no bot. GitHub runs them on every push, on Linux and Windows. What
+passed, and what is not tested yet: [test results](docs/TEST_RESULTS.md)
 
 ## 🚧 Limits
 
