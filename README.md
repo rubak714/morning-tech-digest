@@ -124,6 +124,17 @@ More than 60 tests check the choice of stories, retries, settings, memory, dashb
 this page. They need no network and no bot. GitHub runs them on every push, on Linux and Windows. What
 passed, and what is not tested yet: [test results](docs/TEST_RESULTS.md)
 
+## 👣 Rubaiya's Engineering Footprints
+
+The path to this digest, with its wrong turns. The [whole page](docs/FOOTPRINTS.md) takes three minutes.
+
+| | |
+|---|---|
+| 🌱 **Curiosity Before Code** | Is the best list simply the one with the most points? [No, then it is almost only AI.](docs/EXPERIMENTS.md#why-not-simply-send-the-stories-with-the-most-points) |
+| 🏛️ **The Failure Museum** | The zero that made no sense, and the morning without a run |
+| 🌩️ **What If It Breaks?** | One of 150 downloads fails, or GitHub forgets to start |
+| 💬 **Rubaiya Asked** | Four requests that changed the project |
+
 ## 🚧 Limits
 
 - GitHub can start scheduled runs late when it is busy.
