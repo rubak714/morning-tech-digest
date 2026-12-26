@@ -273,7 +273,7 @@ def current_date(timezone):
         return date.today()
 
 
-def run(dry_run, config, state_path):
+def run(dry_run, config, state_path, once_a_day=False):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not dry_run and not (token and chat_id):
@@ -284,6 +284,9 @@ def run(dry_run, config, state_path):
 
     today = current_date(config["timezone"])
     seen = load_seen(state_path, today, config["remember_days"])
+    if once_a_day and today.isoformat() in seen.values():
+        print("Today's digest was already sent.")
+        return
     front_page = fetch_stories(config["scan"])
     by_topic, picks = pick(front_page, config, seen)
     message = build_message(by_topic, picks, today)
@@ -304,6 +307,7 @@ def main():
     parser = argparse.ArgumentParser(description="Send a Hacker News digest to Telegram.")
     parser.add_argument("--dry-run", action="store_true", help="print the digest, send nothing")
     parser.add_argument("--chat-id", action="store_true", help="find the chat ID for your bot")
+    parser.add_argument("--once-a-day", action="store_true", help="do nothing if sent today")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")  # titles can break older Windows consoles
     try:
@@ -311,7 +315,7 @@ def main():
             print_chat_id()
         else:
             config = load_config(ROOT / "config.toml")
-            run(args.dry_run, config, ROOT / "state" / "seen.json")
+            run(args.dry_run, config, ROOT / "state" / "seen.json", args.once_a_day)
     except DigestError as error:
         sys.exit(f"Error: {error}")
 

@@ -290,3 +290,13 @@ def test_telegram_errors_say_what_to_do(network, code, answer, hint):
     network[0].append(http_error(code, {"description": answer}))
     with pytest.raises(digest.DigestError, match=hint):
         digest.send("t", "1", "hi")
+
+
+def test_once_a_day_sends_only_the_first_time(monkeypatch, tmp_path, secrets, capsys):
+    sent = []
+    monkeypatch.setattr(digest, "fetch_stories", lambda n: [story(len(sent) + 1)])
+    monkeypatch.setattr(digest, "send", lambda token, chat, text: sent.append(text))
+    for _ in range(2):
+        digest.run(False, CONFIG, tmp_path / "seen.json", once_a_day=True)
+    assert len(sent) == 1
+    assert "already sent" in capsys.readouterr().out
