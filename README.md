@@ -172,11 +172,12 @@ ever committed. More, and what to do if it leaks: [security notes](SECURITY.md)
 | A red run, a clear message, a troubleshooting tree | operations and support |
 | Settings that rest on a measurement | capacity and quality decisions |
 
-## 🚧 Limits
+## 🚧 Limits and next steps
 
-- GitHub can start scheduled runs late when it is busy.
-- In public repositories, GitHub turns schedules off after 60 days without activity. If the digest stops, re-enable it in the **Actions** tab.
-- Matching looks at titles only, so a good story with a vague title can slip past.
+GitHub can start a run late, only titles are searched, and one day of stories is a small sample. The
+[full list](docs/LIMITATIONS.md) is honest about the rest. Next come the first real message, the first
+planned run and topics chosen by me. I write them down in [my runs](docs/MY_RUNS.md).
+
 ## 🤝 How this was built (honestly)
 
 | Job | 🤖 Claude | 🙋 Me |
