@@ -25,6 +25,8 @@ jobs:
   digest:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      HAS_BOT: ${{ secrets.TELEGRAM_BOT_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -35,18 +37,22 @@ jobs:
         run: scripts/state.sh restore
 
       - name: Preview
-        if: inputs.dry_run
+        if: inputs.dry_run || env.HAS_BOT != 'true'
         run: python digest.py --dry-run
 
+      - name: Explain why nothing was sent
+        if: ${{ !inputs.dry_run && env.HAS_BOT != 'true' }}
+        run: echo "::warning::No bot yet, so this was only a preview. See Get it on Telegram in the README."
+
       - name: Send
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && env.HAS_BOT == 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python digest.py ${{ github.event_name == 'schedule' && '--once-a-day' || '' }}
 
       - name: Remember sent stories
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && env.HAS_BOT == 'true' }}
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
