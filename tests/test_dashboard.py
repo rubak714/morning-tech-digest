@@ -25,3 +25,9 @@ def test_topic_bar_separates_sent_and_left_out(page):
 def test_keyword_bars_leave_out_words_without_a_story(page):
     assert "<span>LLM</span>" in page
     assert "<span>Kubernetes</span>" not in page
+
+
+def test_every_matching_story_is_one_dot(page):
+    everything = CONFIG | {"max_per_topic": 150}
+    matched, _ = digest.pick(STORIES[:150], everything, seen={})
+    assert page.count("<circle") == sum(map(len, matched.values()))

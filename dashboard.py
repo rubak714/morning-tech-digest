@@ -5,6 +5,7 @@
 """
 
 import html
+import math
 import sys
 
 import digest
@@ -42,6 +43,13 @@ section { background: var(--card); border: 1px solid var(--line); border-radius:
 .out { background: color-mix(in srgb, var(--hue, var(--soft)) 35%, var(--card)); }
 .tight .row { margin-top: 5px; grid-template-columns: 120px 1fr; }
 .tight .bar i { height: 14px; }
+svg { width: 100%; margin-top: 8px; }
+svg line { stroke: var(--line); }
+svg text { fill: var(--soft); font-size: 13px; }
+svg .name { fill: var(--ink); font-size: 14px; }
+svg circle { stroke: var(--card); stroke-width: 2; }
+svg .in { fill: var(--hue); }
+svg .out { fill: color-mix(in srgb, var(--hue) 35%, var(--card)); }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; color: var(--soft); }
 .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px;
   margin-right: 6px; }
@@ -116,6 +124,38 @@ def keyword_bars(front_page, config, limit=10):
     )
 
 
+def points_plot(matched, sent):
+    """One dot per matching story. Points grow so fast that the scale has to be logarithmic."""
+    left, right, row, top = 215, 1080, 44, 20
+    bottom = top + row * len(matched)
+
+    def x(points):
+        return left + (right - left) * math.log10(min(max(points, 1), 10_000)) / 4
+
+    marks = [
+        f'<line x1="{x(tick)}" x2="{x(tick)}" y1="{top}" y2="{bottom}"/>'
+        f'<text x="{x(tick)}" y="{bottom + 20}" text-anchor="middle">{tick:,}</text>'
+        for tick in (1, 10, 100, 1_000, 10_000)
+    ]
+    for number, (topic, stories) in enumerate(matched.items(), start=1):
+        y = top + row * (number - 0.5)
+        marks.append(f'<text class="name" x="0" y="{y + 5}">{html.escape(topic)}</text>')
+        for story in reversed(stories):  # the best ones are drawn last, on top
+            css = "in" if story in sent[topic] else "out"
+            title = html.escape(f"{story['title']} ({digest.plural(story['score'], 'point')})")
+            marks.append(
+                f'<circle class="c{number} {css}" cx="{x(story["score"]):.1f}" cy="{y}" r="7">'
+                f"<title>{title}</title></circle>"
+            )
+    key = legend(("in", "in the digest"), ("out", "left out"))
+    return (
+        '<section class="wide"><h2>Points of every matching story</h2>'
+        "<p>Each step to the right means ten times more points. Hover over a dot for its title.</p>"
+        f'{key}<svg viewBox="0 0 1100 {bottom + 28}" role="img" '
+        f'aria-label="Points of every matching story, by topic">{"".join(marks)}</svg></section>'
+    )
+
+
 def build_page(front_page, config, today):
     everything = config | {"max_per_topic": len(front_page)}
     matched, _ = digest.pick(front_page, everything, seen={})
@@ -124,6 +164,7 @@ def build_page(front_page, config, today):
         *tiles(front_page, matched, sent),
         topic_bars(matched, sent),
         keyword_bars(front_page, config),
+        points_plot(matched, sent),
     ]
     return f"""<!DOCTYPE html>
 <html lang="en">
