@@ -38,22 +38,17 @@ easy to miss:
 
 ## 🧩 How it works
 
-```text
-GitHub Actions schedule
-  -> digest.py
-       reads the top stories from the Hacker News API
-       drops jobs, dead posts and stories already sent
-       groups the rest by keyword match
-       sends one message through the Telegram Bot API
-  -> commits state/seen.json, the list of sent stories
-```
+![Block diagram: GitHub Actions starts digest.py, which reads Hacker News, sorts the stories, writes to Telegram, keeps its memory on a branch and draws a dashboard](docs/diagrams/how-it-works.svg)
 
-Four choices made on purpose:
+| Part | Job |
+|---|---|
+| Hacker News API | gives the list of top stories and the details of each one |
+| `digest.py` | cleans the list, sorts it by topic, writes and sends the message |
+| `config.toml` | my topics, keywords and limits |
+| Memory | remembers for 30 days what was sent, on a branch of its own |
+| Dashboard | shows what each topic found and what was left out |
 
-- **Whole words only.** `AI` matches "New AI model" but not "They said no".
-- **Better a missed message than a double one.** Temporary errors are retried. If the connection drops while sending, it stops, because the message may already have arrived.
-- **The token stays secret.** It exists only as a GitHub secret. Error messages name the host and never the full URL, because Telegram URLs contain the token.
-- **No database.** Sent story IDs are committed to the repository, so you can see what every run remembered.
+One morning step by step, and what happens when something fails: [architecture](docs/ARCHITECTURE.md)
 
 ## 🚀 Try it in a minute
 
