@@ -2,9 +2,9 @@
 
 **Hacker News, sorted by your topics, on Telegram before breakfast.** It reads the top 150 stories, puts the ones that match your keywords first, and sends one short message. It is built to run every morning on GitHub Actions, so there is no server to look after.
 
-![A real digest from 25 December 2026, printed by the dry run](docs/dry-run.png)
+![A real digest from 26 December 2026, printed in the terminal](docs/screenshots/digest.png)
 
-*Real output from 25 December 2026, printed as a preview in the terminal.*
+*Real stories from 26 December 2026, printed as a preview in the terminal.*
 
 ## 👋 Hi, I am Rubaiya
 
