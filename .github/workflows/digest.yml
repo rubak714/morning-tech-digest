@@ -2,8 +2,11 @@ name: Morning digest
 
 on:
   schedule:
-    # 07:17 in Berlin, summer and winter. Runs on the hour are delayed more often.
+    # Berlin time, summer and winter. Runs on the hour are delayed more often.
     - cron: "17 7 * * *"
+      timezone: "Europe/Berlin"
+    # GitHub may drop a scheduled run, so this one sends only if the first did not.
+    - cron: "47 8 * * *"
       timezone: "Europe/Berlin"
   workflow_dispatch:
     inputs:
@@ -37,7 +40,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python digest.py
+        run: python digest.py ${{ github.event_name == 'schedule' && '--once-a-day' || '' }}
 
       - name: Remember sent stories
         if: ${{ !inputs.dry_run }}
