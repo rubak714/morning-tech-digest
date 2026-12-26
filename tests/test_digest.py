@@ -278,3 +278,15 @@ def test_damaged_memory_does_not_stop_the_digest(tmp_path, capsys):
     path.write_text('{"1": "2026-01-', encoding="utf-8")
     assert digest.load_seen(path, TODAY, 30) == {}
     assert "damaged" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("code, answer, hint", [
+    (401, "Unauthorized", "token is wrong"),
+    (404, "Not Found", "token is incomplete"),
+    (400, "Bad Request: chat not found", "send your bot a message first"),
+    (403, "Forbidden: bot was blocked by the user", "Unblock the bot"),
+])
+def test_telegram_errors_say_what_to_do(network, code, answer, hint):
+    network[0].append(http_error(code, {"description": answer}))
+    with pytest.raises(digest.DigestError, match=hint):
+        digest.send("t", "1", "hi")

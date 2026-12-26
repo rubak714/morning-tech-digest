@@ -28,6 +28,12 @@ HN_API = "https://hacker-news.firebaseio.com/v0"
 HN_ITEM = "https://news.ycombinator.com/item?id={}"
 TELEGRAM_API = "https://api.telegram.org/bot{}/{}"
 ATTEMPTS = 4
+HINTS = {  # what to do about the usual Telegram answers
+    "Unauthorized": "The bot token is wrong. Copy it again from @BotFather.",
+    "Not Found": "The bot token is incomplete. Copy it again from @BotFather.",
+    "chat not found": "Check the chat ID, and send your bot a message first.",
+    "bot was blocked": "Unblock the bot in Telegram.",
+}
 MAX_STORIES = 20  # keeps the message under the Telegram limit of 4096 characters
 SETTINGS = {
     "topics", "mute", "max_per_topic", "top_picks", "scan", "remember_days", "timezone",
@@ -58,6 +64,8 @@ def request_json(url, payload=None, sleep=time.sleep):
         except urllib.error.HTTPError as error:
             body = _json_or_empty(error)
             reason = body.get("description") or f"HTTP {error.code}"
+            hint = next((tip for text, tip in HINTS.items() if text in reason), "")
+            reason += hint and f". {hint}"
             temporary = error.code == 429 or error.code >= 500
             wait = body.get("parameters", {}).get("retry_after", wait)
         except (OSError, http.client.HTTPException, json.JSONDecodeError) as error:
