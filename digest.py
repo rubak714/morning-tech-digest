@@ -75,20 +75,31 @@ def _json_or_empty(response):
 # --- Picking stories --------------------------------------------------------
 
 
+def fetch_item(item_id):
+    """Return one story, or None: one broken story must not stop the whole digest."""
+    try:
+        return request_json(f"{HN_API}/item/{item_id}.json")
+    except DigestError as error:
+        print(f"Skipped story {item_id}: {error}", file=sys.stderr)
+        return None
+
+
 def fetch_stories(count):
     """Return the top stories in front-page order."""
     ids = request_json(f"{HN_API}/topstories.json")[:count]
     with ThreadPoolExecutor(max_workers=20) as pool:
-        items = pool.map(lambda i: request_json(f"{HN_API}/item/{i}.json"), ids)
-        return [
-            item
-            for item in items
-            if item
-            and item.get("type") == "story"
-            and item.get("title")
-            and not item.get("dead")
-            and not item.get("deleted")
-        ]
+        items = list(pool.map(fetch_item, ids))
+    if ids and items.count(None) == len(items):
+        raise DigestError("Hacker News did not return any story.")
+    return [
+        item
+        for item in items
+        if item
+        and item.get("type") == "story"
+        and item.get("title")
+        and not item.get("dead")
+        and not item.get("deleted")
+    ]
 
 
 def keyword_pattern(keywords):

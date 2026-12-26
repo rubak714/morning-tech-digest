@@ -210,3 +210,26 @@ def test_same_link_posted_twice_is_shown_once():
     twice = [story(1, "AI news", url="https://x.com/a"), story(2, "AI again", url="https://x.com/a")]
     by_topic, picks = digest.pick(twice, CONFIG, {})
     assert [s["id"] for s in by_topic["AI"] + picks] == [1]
+
+
+def failing_items(broken):
+    def fake(url):
+        if "topstories" in url:
+            return [1, 2]
+        item_id = int(url.split("/")[-1][:-5])
+        if item_id in broken:
+            raise digest.DigestError("HTTP 500")
+        return story(item_id)
+
+    return fake
+
+
+def test_one_broken_story_does_not_stop_the_digest(monkeypatch):
+    monkeypatch.setattr(digest, "request_json", failing_items({1}))
+    assert [s["id"] for s in digest.fetch_stories(2)] == [2]
+
+
+def test_no_story_at_all_is_an_error(monkeypatch):
+    monkeypatch.setattr(digest, "request_json", failing_items({1, 2}))
+    with pytest.raises(digest.DigestError, match="did not return any story"):
+        digest.fetch_stories(2)
