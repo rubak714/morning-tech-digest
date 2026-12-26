@@ -36,3 +36,17 @@ in *Hackintosh*. That is why the digest looks for whole words.
 On this day, 100 stories would have filled the same nine places. I keep 150, because a quiet day needs
 more room, and the price is only 50 more small requests. The Germany column shows the limit: such
 stories are rare, and most days there will be none.
+
+## Why not simply send the stories with the most points?
+
+<!-- crowding:start -->
+| Topic | Best 9 by points | At most 3 per topic |
+| --- | --- | --- |
+| 🤖 AI | 7 | 3 |
+| 🖥️ Infrastructure and security | 2 | 3 |
+| 🐍 Python and data | 0 | 3 |
+| 🇩🇪 Germany | 0 | 0 |
+<!-- crowding:end -->
+
+Then AI takes seven of nine places, and Python and data disappear completely. This is why every topic
+has its own three places. **The price:** some popular AI stories stay out of the digest.

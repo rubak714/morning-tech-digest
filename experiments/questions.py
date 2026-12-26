@@ -55,7 +55,24 @@ def depth():
     return table(["Stories read", *CONFIG["topics"], "Topic stories in the digest"], rows)
 
 
-ANSWERS = {"whole-words": whole_words, "depth": depth}
+def crowding():
+    """What happens when the best stories win, no matter which topic they belong to?"""
+    front_page = STORIES[: CONFIG["scan"]]
+    grouped, _ = digest.pick(front_page, CONFIG, seen={})
+    places = sum(len(stories) for stories in grouped.values())
+    everything, _ = digest.pick(front_page, CONFIG | {"max_per_topic": len(STORIES)}, seen={})
+    ranked = sorted(
+        ((story["score"], topic) for topic, stories in everything.items() for story in stories),
+        reverse=True,
+    )
+    winners = [topic for _, topic in ranked[:places]]
+    return table(
+        ["Topic", f"Best {places} by points", f"At most {CONFIG['max_per_topic']} per topic"],
+        [[topic, winners.count(topic), len(stories)] for topic, stories in grouped.items()],
+    )
+
+
+ANSWERS = {"whole-words": whole_words, "depth": depth, "crowding": crowding}
 
 
 def fill(page):
