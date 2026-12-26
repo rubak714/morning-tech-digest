@@ -82,6 +82,22 @@ python dashboard.py             # writes dashboard.html, open it in a browser
 In your own copy, enable workflows in the **Actions** tab first. Until the secrets are saved, every run is a preview
 with a warning. If something does not work: [troubleshooting](docs/TROUBLESHOOTING.md)
 
+## 🎯 Make it yours
+
+All settings are in [`config.toml`](config.toml): topics, keywords, muted words, and how many stories each topic may
+send. This command shows which keywords earn their place:
+
+```bash
+python digest.py --keywords
+```
+
+<details>
+<summary>📸 The keyword report for the saved stories</summary>
+
+![Keyword report: AI found 11 stories, LLM and Claude five each, Linux three, and many keywords none](docs/screenshots/keywords.png)
+
+</details>
+
 ## ✅ Tests
 
 ```bash
