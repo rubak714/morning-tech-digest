@@ -10,12 +10,12 @@ longer agree. One day of stories is a small sample, so the numbers show a direct
 <!-- whole-words:start -->
 | Way of searching | Stories found | Keyword only inside another word |
 | --- | --- | --- |
-| anywhere in the title | 179 | 42 (23%) |
-| whole words only | 137 | 0 |
+| anywhere in the title | 179 | 40 (22%) |
+| whole words only | 139 | 0 |
 <!-- whole-words:end -->
 
 Yes. A plain search finds "AI" in *repair* and *training*, "RAG" in *tragedy* and *storage*, and "hack"
 in *Hackintosh*. That is why the digest looks for whole words.
 
-**The price:** two titles say *backdoored*, and the keyword "backdoor" does not find them. A word with a
-different ending needs its own place in the list.
+**The price:** a word with a different ending needs its own place in the list. Two titles said
+*backdoored*, which "backdoor" does not find, so both forms are in the list now.

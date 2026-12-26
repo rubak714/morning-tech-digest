@@ -22,7 +22,7 @@ mute = []
 ]
 "🖥️ Infrastructure and security" = [
   "Linux", "Kubernetes", "Docker", "Terraform", "Azure", "AWS", "cloud", "server",
-  "data center", "network", "firewall", "backdoor", "breach", "breaches", "hack", "vulnerability",
+  "data center", "network", "firewall", "backdoor", "backdoored", "breach", "breaches", "hack", "vulnerability",
 ]
 "🐍 Python and data" = ["Python", "data science", "Postgres", "SQL", "GitHub", "open source", "API"]
 "🇩🇪 Germany" = ["Berlin", "Germany"]
