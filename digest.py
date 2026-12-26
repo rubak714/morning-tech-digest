@@ -119,11 +119,14 @@ def pick(stories, config, seen):
     """Split unseen stories into ({topic: best matches}, highest-placed other stories)."""
     patterns = {topic: keyword_pattern(words) for topic, words in config["topics"].items()}
     by_topic = {topic: [] for topic in patterns}
+    mute = keyword_pattern(config["mute"])
     others = []
     links = set()
     for story in stories:
         link = story.get("url", story["id"])  # the same link is sometimes posted twice
         if str(story["id"]) in seen or link in links:
+            continue
+        if mute and mute.search(story["title"]):
             continue
         links.add(link)
         topic = find_topic(story["title"], patterns)

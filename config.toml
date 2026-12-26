@@ -7,6 +7,9 @@ scan = 150             # how many of the top stories to search for matches (up t
 remember_days = 30     # do not send the same story again within this many days
 timezone = "Europe/Berlin"  # used for the date in the heading
 
+# Stories with one of these words in the title are never sent.
+mute = []
+
 # Each topic has a name and a list of words or phrases to look for in story titles.
 # Matching ignores case and only hits whole words, so "AI" does not match "said".
 # A plural "s" is allowed, so "LLM" also matches "LLMs".

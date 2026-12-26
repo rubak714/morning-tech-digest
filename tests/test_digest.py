@@ -13,6 +13,7 @@ import digest
 TODAY = date(2026, 1, 5)
 CONFIG = {
     "topics": {"AI": ["AI", "LLM", "machine learning"], "Code": ["C++"]},
+    "mute": ["crypto"],
     "max_per_topic": 2,
     "top_picks": 1,
     "scan": 50,
@@ -233,3 +234,8 @@ def test_no_story_at_all_is_an_error(monkeypatch):
     monkeypatch.setattr(digest, "request_json", failing_items({1, 2}))
     with pytest.raises(digest.DigestError, match="did not return any story"):
         digest.fetch_stories(2)
+
+
+def test_muted_words_win_over_topics():
+    by_topic, picks = digest.pick([story(1, "AI for crypto"), story(2, "Crypto")], CONFIG, {})
+    assert (by_topic["AI"], picks) == ([], [])
