@@ -1,13 +1,10 @@
 import io
 import json
-import sys
 import urllib.error
 from datetime import date
-from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
 import digest
 
 TODAY = date(2026, 1, 5)
@@ -57,7 +54,8 @@ def network(monkeypatch):
     ("A machine for learning", False),
 ])
 def test_keywords_match_whole_words(title, expected):
-    assert bool(digest.keyword_pattern(["AI", "LLM", "C++", "machine learning"]).search(title)) is expected
+    pattern = digest.keyword_pattern(["AI", "LLM", "C++", "machine learning"])
+    assert bool(pattern.search(title)) is expected
 
 
 def test_pick_ranks_matches_limits_both_lists_and_skips_seen():
