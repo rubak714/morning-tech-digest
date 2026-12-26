@@ -121,6 +121,7 @@ def keyword_pattern(keywords):
     if not keywords:
         return None
     words = "|".join(re.escape(k) for k in sorted(keywords, key=len, reverse=True))
+    words = words.replace(r"\ ", "[ -]")  # "open source" also finds "open-source"
     return re.compile(rf"(?<!\w)(?:{words})s?(?!\w)", re.IGNORECASE)
 
 

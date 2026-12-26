@@ -51,6 +51,7 @@ def network(monkeypatch):
     ("Running LLMs at home", True),
     ("Modern C++ tips", True),
     ("Machine Learning for all", True),
+    ("A machine-learning course", True),
     ("A machine for learning", False),
 ])
 def test_keywords_match_whole_words(title, expected):
