@@ -187,7 +187,7 @@ def test_find_chats(monkeypatch):
 
 
 def shipped_config():
-    return digest.tomllib.loads((digest.ROOT / "config.toml").read_text(encoding="utf-8"))
+    return digest.load_config(digest.ROOT / "config.toml")
 
 
 def test_shipped_keywords_find_ai_written_with_dots():
@@ -239,3 +239,16 @@ def test_no_story_at_all_is_an_error(monkeypatch):
 def test_muted_words_win_over_topics():
     by_topic, picks = digest.pick([story(1, "AI for crypto"), story(2, "Crypto")], CONFIG, {})
     assert (by_topic["AI"], picks) == ([], [])
+
+
+def write_config(tmp_path, change=lambda text: text):
+    text = (digest.ROOT / "config.toml").read_text(encoding="utf-8")
+    path = tmp_path / "config.toml"
+    path.write_text(change(text), encoding="utf-8")
+    return path
+
+
+def test_typing_mistake_in_config_names_the_line(tmp_path):
+    path = write_config(tmp_path, lambda t: t.replace('"Germany"]', '"Germany"'))
+    with pytest.raises(digest.DigestError, match="config.toml cannot be read.*(line|end)"):
+        digest.load_config(path)

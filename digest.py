@@ -230,6 +230,13 @@ def print_chat_id():
 # --- Command line -----------------------------------------------------------
 
 
+def load_config(path):
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as error:
+        raise DigestError(f"{path.name} cannot be read: {error}") from None
+
+
 def current_date(timezone):
     try:
         return datetime.now(ZoneInfo(timezone)).date()
@@ -274,7 +281,7 @@ def main():
         if args.chat_id:
             print_chat_id()
         else:
-            config = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
+            config = load_config(ROOT / "config.toml")
             run(args.dry_run, config, ROOT / "state" / "seen.json")
     except DigestError as error:
         sys.exit(f"Error: {error}")
