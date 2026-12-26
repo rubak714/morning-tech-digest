@@ -14,7 +14,7 @@ separates what is mine, what is not, and what I still have to check.
 | Tests and experiments | | Claude | they run on GitHub | not yet |
 | [Decisions](DECISIONS.md) | | Claude | | not yet |
 | Documents, diagrams and screenshots | | Claude, first version | links are tested | not yet |
-| My own runs | open | | | not yet |
+| [My own runs](MY_RUNS.md) | open | list by Claude | | not yet |
 
 "Not yet" changes only when I have really read or run that part.
 
