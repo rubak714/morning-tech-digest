@@ -1,10 +1,27 @@
 # ☕ Morning Tech Digest
 
-**Hacker News, sorted by your topics, on Telegram before breakfast.** It reads the top 150 stories, puts the ones that match your keywords first, and sends one short message. It is built to run every morning on GitHub Actions, so there is no server to look after.
+**What happened in tech while I was asleep?** This small Python program reads the top 150 stories on Hacker
+News, sorts them by my topics, and writes one short Telegram message. It runs on GitHub every morning,
+without a server and for 0 €.
 
-![A real digest from 26 December 2026, printed in the terminal](docs/screenshots/digest.png)
+[![Tests](https://github.com/rubak714/morning-tech-digest/actions/workflows/tests.yml/badge.svg)](https://github.com/rubak714/morning-tech-digest/actions/workflows/tests.yml)
+[![Morning digest](https://github.com/rubak714/morning-tech-digest/actions/workflows/digest.yml/badge.svg)](https://github.com/rubak714/morning-tech-digest/actions/workflows/digest.yml)
+![Python 3.11 to 3.13](https://img.shields.io/badge/python-3.11%20to%203.13-3776AB?logo=python&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/runs%20on-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+![Telegram Bot API](https://img.shields.io/badge/telegram-bot%20API-26A5E4?logo=telegram&logoColor=white)
+![Hacker News API](https://img.shields.io/badge/hacker%20news-API-F0652F?logo=ycombinator&logoColor=white)
+![No extra libraries](https://img.shields.io/badge/extra%20libraries-0-6D28D9)
+![More than 60 tests pass](https://img.shields.io/badge/tests-60%2B%20passing-0aac23)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
 
-*Real stories from 26 December 2026, printed as a preview in the terminal.*
+![Dashboard with real stories from 26 December 2026: 41 of 150 stories are on my topics, and nine of them are in the digest](docs/screenshots/dashboard.png)
+
+*Real stories from 26 December 2026.*
+
+> [!IMPORTANT]
+> **Not proven yet:** the digest runs on GitHub as a preview, but no message has reached a real Telegram
+> chat so far. An AI assistant wrote most of this project, and I say
+> [exactly which parts](docs/AI_ASSISTANCE.md).
 
 ## 👋 Hi, I am Rubaiya
 
@@ -19,6 +36,25 @@ I am a Master's graduate in IT, based in Germany, and I am into machine learning
 - Never sends the same story twice within 30 days.
 - Links each story and its discussion, with points, comments and source.
 - Is scheduled for 07:17 Berlin time, summer and winter.
+
+## 🧩 How it works
+
+```text
+GitHub Actions schedule
+  -> digest.py
+       reads the top stories from the Hacker News API
+       drops jobs, dead posts and stories already sent
+       groups the rest by keyword match
+       sends one message through the Telegram Bot API
+  -> commits state/seen.json, the list of sent stories
+```
+
+Four choices made on purpose:
+
+- **Whole words only.** `AI` matches "New AI model" but not "They said no".
+- **Better a missed message than a double one.** Temporary errors are retried. If the connection drops while sending, it stops, because the message may already have arrived.
+- **The token stays secret.** It exists only as a GitHub secret. Error messages name the host and never the full URL, because Telegram URLs contain the token.
+- **No database.** Sent story IDs are committed to the repository, so you can see what every run remembered.
 
 ## 🚀 Try it in a minute
 
@@ -44,25 +80,6 @@ If you forked the repository, enable workflows in the **Actions** tab first.
 
 **Make it yours:** change the keywords and the number of stories in [`config.toml`](config.toml). Change the time in [`.github/workflows/digest.yml`](.github/workflows/digest.yml).
 
-## 🧩 How it works
-
-```text
-GitHub Actions schedule
-  -> digest.py
-       reads the top stories from the Hacker News API
-       drops jobs, dead posts and stories already sent
-       groups the rest by keyword match
-       sends one message through the Telegram Bot API
-  -> commits state/seen.json, the list of sent stories
-```
-
-Four choices made on purpose:
-
-- **Whole words only.** `AI` matches "New AI model" but not "They said no".
-- **Better a missed message than a double one.** Temporary errors are retried. If the connection drops while sending, it stops, because the message may already have arrived.
-- **The token stays secret.** It exists only as a GitHub secret. Error messages name the host and never the full URL, because Telegram URLs contain the token.
-- **No database.** Sent story IDs are committed to the repository, so you can see what every run remembered.
-
 ## ✅ Tests
 
 ```bash
@@ -72,6 +89,11 @@ python -m pytest
 
 There are 23 tests. They use fake responses, so they need no network and no bot.
 
+## 🚧 Limits
+
+- GitHub can start scheduled runs late when it is busy.
+- In public repositories, GitHub turns schedules off after 60 days without activity. If the digest stops, re-enable it in the **Actions** tab.
+- Matching looks at titles only, so a good story with a vague title can slip past.
 ## 🤝 How this was built (honestly)
 
 | Job | 🤖 Claude | 🙋 Me |
@@ -91,9 +113,3 @@ There are 23 tests. They use fake responses, so they need no network and no bot.
 - [ ] Replace the starter keywords with my own
 
 A box gets ticked only when it has really happened.
-
-## 🚧 Limits
-
-- GitHub can start scheduled runs late when it is busy.
-- In public repositories, GitHub turns schedules off after 60 days without activity. If the digest stops, re-enable it in the **Actions** tab.
-- Matching looks at titles only, so a good story with a vague title can slip past.
