@@ -145,6 +145,18 @@ The path to this digest, with its wrong turns. The [whole page](docs/FOOTPRINTS.
 | [Better no message than two](docs/DECISIONS.md#4-better-no-message-than-two) | a lost answer proves nothing | a rare red run |
 | [Memory on its own branch](docs/DECISIONS.md#5-the-memory-lives-on-its-own-branch) | `main` shows only real work | one more script |
 
+## 🐞 What went wrong on the way
+
+| Defect | How it was found | What changed |
+|---|---|---|
+| The first planned morning run never appeared | looking at the list of runs | a second attempt at 08:47 |
+| `open source` did not find *Open-source* | a 0 in the keyword report | a space also matches a hyphen |
+| The same link was shown twice | reading 499 real stories | once is enough |
+| One failed download stopped everything | asking what happens if one of 150 fails | that story is skipped |
+| A misspelled setting ended in a Python error | misspelling one on purpose | the message names the setting |
+
+The full list: [defects](docs/DEFECTS.md)
+
 ## 🚧 Limits
 
 - GitHub can start scheduled runs late when it is busy.
