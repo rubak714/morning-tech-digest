@@ -26,3 +26,10 @@ Every decision costs something. This page says what.
 - **Instead of:** sending again whenever the answer is missing.
 - **Why:** when the connection drops after sending, nobody knows whether the message arrived.
 - **The price:** in that rare case the run turns red, and the run at 08:47 may send a second copy.
+
+## 5. The memory lives on its own branch
+
+- **Instead of:** a commit to `main` every morning, as in the first version.
+- **Why:** 365 automatic commits a year would bury the real work, and the GitHub robot would be listed
+  as a contributor.
+- **The price:** a [small shell script](../scripts/state.sh) with [its own tests](../tests/test_state.py).
