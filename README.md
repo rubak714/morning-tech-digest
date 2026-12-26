@@ -178,22 +178,38 @@ GitHub can start a run late, only titles are searched, and one day of stories is
 [full list](docs/LIMITATIONS.md) is honest about the rest. Next come the first real message, the first
 planned run and topics chosen by me. I write them down in [my runs](docs/MY_RUNS.md).
 
-## 🤝 How this was built (honestly)
+<details>
+<summary>📁 Folders in this repository</summary>
 
-| Job | 🤖 Claude | 🙋 Me |
-|---|:---:|:---:|
-| Picked the project and asked for more than the basic version | | ✅ |
-| Chose the [coding guidelines](CLAUDE.md) the code has to follow | | ✅ |
-| Asked for an open record of who did what | | ✅ |
-| Chose the extra features and the first keyword list | ✅ | |
-| Wrote the code, tests and first draft of this page | ✅ | |
-| Ran the tests and the preview on live stories | ✅ | |
-| Owns this repository and every claim in it | | ✅ |
+```
+digest.py       reads, sorts, writes and sends
+dashboard.py    draws the numbers of the day
+config.toml     topics, keywords and limits
+data/           499 real stories for tests and experiments
+experiments/    questions that were tested, with their results
+scripts/        saves the memory on its own branch
+tests/          automatic tests
+docs/           architecture, decisions, defects, results, screenshots
+```
 
-**Still open:**
+</details>
 
-- [ ] Send the first real digest to my Telegram
-- [ ] See the morning schedule run on GitHub
-- [ ] Replace the starter keywords with my own
+<details>
+<summary>📖 Sources</summary>
 
-A box gets ticked only when it has really happened.
+- [Hacker News API](https://github.com/HackerNews/API)
+- [Telegram bot tutorial](https://core.telegram.org/bots/tutorial)
+- [GitHub: events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+- [Guidelines in CLAUDE.md](https://github.com/multica-ai/andrej-karpathy-skills)
+
+</details>
+
+## 🙋 Who made this
+
+I am Rubaiya, a Master's graduate in IT, based in Germany, and I am into machine learning and IT
+infrastructure. I picked this project from a list of weekend projects, asked for much more than the basic
+version, and set the rules for it. Claude, an AI assistant, designed and wrote the code, the tests and the
+first version of the documents. Who did what: [AI assistance](docs/AI_ASSISTANCE.md). What I have run
+myself: [my runs](docs/MY_RUNS.md).
+
+[MIT License](LICENSE)
