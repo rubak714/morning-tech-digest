@@ -33,3 +33,10 @@ Every decision costs something. This page says what.
 - **Why:** 365 automatic commits a year would bury the real work, and the GitHub robot would be listed
   as a contributor.
 - **The price:** a [small shell script](../scripts/state.sh) with [its own tests](../tests/test_state.py).
+
+## 6. Search in titles only
+
+- **Instead of:** opening every article, or asking a language model what it is about.
+- **Why:** it is fast, free, and anybody can see why a story was chosen.
+- **The price:** a good story with a vague title is missed. *"Neutrino-2: Frontier 26B Reasoning in 4.8 GB"*
+  is about AI, and no keyword finds it.
