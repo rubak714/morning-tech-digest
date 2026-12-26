@@ -22,6 +22,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
+      - name: Start it the way a visitor would
+        run: |
+          python digest.py --sample
+          python digest.py --keywords --sample
+          python dashboard.py --sample
 
   lint:
     runs-on: ubuntu-latest
