@@ -19,3 +19,20 @@ in *Hackintosh*. That is why the digest looks for whole words.
 
 **The price:** a word with a different ending needs its own place in the list. Two titles said
 *backdoored*, which "backdoor" does not find, so both forms are in the list now.
+
+## How far down the list should it look?
+
+<!-- depth:start -->
+| Stories read | 🤖 AI | 🖥️ Infrastructure and security | 🐍 Python and data | 🇩🇪 Germany | Topic stories in the digest |
+| --- | --- | --- | --- | --- | --- |
+| 30 | 5 | 2 | 0 | 0 | 5 |
+| 60 | 8 | 9 | 0 | 0 | 6 |
+| 100 | 15 | 10 | 3 | 0 | 9 |
+| **150** (used) | 26 | 11 | 4 | 0 | 9 |
+| 300 | 56 | 16 | 8 | 1 | 10 |
+| 500 | 106 | 22 | 9 | 2 | 11 |
+<!-- depth:end -->
+
+On this day, 100 stories would have filled the same nine places. I keep 150, because a quiet day needs
+more room, and the price is only 50 more small requests. The Germany column shows the limit: such
+stories are rare, and most days there will be none.

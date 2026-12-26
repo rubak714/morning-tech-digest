@@ -38,7 +38,24 @@ def whole_words():
     )
 
 
-ANSWERS = {"whole-words": whole_words}
+def count_matches(stories):
+    """Return {topic: number of matching stories}, without any limit."""
+    by_topic, _ = digest.pick(stories, CONFIG | {"max_per_topic": len(stories)}, seen={})
+    return {topic: len(matches) for topic, matches in by_topic.items()}
+
+
+def depth():
+    """How many of the top stories are worth reading?"""
+    rows = []
+    for scan in (30, 60, 100, 150, 300, 500):
+        counts = count_matches(STORIES[:scan])
+        sent = sum(min(n, CONFIG["max_per_topic"]) for n in counts.values())
+        label = f"**{scan}** (used)" if scan == CONFIG["scan"] else scan
+        rows.append([label, *counts.values(), sent])
+    return table(["Stories read", *CONFIG["topics"], "Topic stories in the digest"], rows)
+
+
+ANSWERS = {"whole-words": whole_words, "depth": depth}
 
 
 def fill(page):
