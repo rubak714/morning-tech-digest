@@ -306,3 +306,11 @@ def test_digest_is_shown_on_the_actions_page(monkeypatch, tmp_path):
     monkeypatch.setattr(digest, "fetch_stories", lambda n: [story(1, "AI news")])
     digest.run(True, CONFIG, tmp_path / "seen.json")
     assert "<b>AI</b><br>" in summary.read_text(encoding="utf-8")
+
+
+def test_sample_works_offline_and_covers_several_topics(network, capsys):
+    digest.preview_sample(shipped_config())
+    text = capsys.readouterr().out
+    assert "26 December 2026" in text
+    assert "🤖 AI" in text and "🖥️ Infrastructure and security" in text
+    assert network[1] == []  # nothing was downloaded

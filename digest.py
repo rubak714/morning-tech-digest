@@ -1,6 +1,7 @@
 """Send a morning digest of Hacker News stories to Telegram.
 
     python digest.py --dry-run   print today's digest, send nothing
+    python digest.py --sample    the same with saved stories, works offline
     python digest.py --chat-id   find the chat ID for your bot
     python digest.py             send it (needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID)
 """
@@ -281,6 +282,18 @@ def current_date(timezone):
         return date.today()
 
 
+def load_sample():
+    """Return the date and the stories saved in data/sample.json."""
+    sample = json.loads((ROOT / "data" / "sample.json").read_text(encoding="utf-8"))
+    return date.fromisoformat(sample["date"]), sample["stories"]
+
+
+def preview_sample(config):
+    today, stories = load_sample()
+    by_topic, picks = pick(stories[: config["scan"]], config, seen={})
+    print(to_plain_text(build_message(by_topic, picks, today)))
+
+
 def run(dry_run, config, state_path, once_a_day=False):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -317,13 +330,17 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="print the digest, send nothing")
     parser.add_argument("--chat-id", action="store_true", help="find the chat ID for your bot")
     parser.add_argument("--once-a-day", action="store_true", help="do nothing if sent today")
+    parser.add_argument("--sample", action="store_true", help="preview saved stories, offline")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")  # titles can break older Windows consoles
     try:
         if args.chat_id:
             print_chat_id()
+            return
+        config = load_config(ROOT / "config.toml")
+        if args.sample:
+            preview_sample(config)
         else:
-            config = load_config(ROOT / "config.toml")
             run(args.dry_run, config, ROOT / "state" / "seen.json", args.once_a_day)
     except DigestError as error:
         sys.exit(f"Error: {error}")
