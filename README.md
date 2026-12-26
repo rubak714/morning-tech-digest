@@ -157,6 +157,11 @@ The path to this digest, with its wrong turns. The [whole page](docs/FOOTPRINTS.
 
 The full list: [defects](docs/DEFECTS.md)
 
+## 🔒 Security
+
+The bot token exists only as a GitHub secret. It never appears in an error message, and a test fails if a token is
+ever committed. More, and what to do if it leaks: [security notes](SECURITY.md)
+
 ## 🚧 Limits
 
 - GitHub can start scheduled runs late when it is busy.
