@@ -59,3 +59,10 @@ jobs:
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: scripts/state.sh save
+
+      - name: Draw the dashboard
+        run: python dashboard.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dashboard
+          path: dashboard.html
