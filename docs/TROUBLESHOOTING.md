@@ -19,3 +19,21 @@ flowchart TD
   class A,B,C,D,E ask
   class B1,C1,D1,D2,E1,E2 fix
 ```
+
+## What the error means
+
+| The line says | What to do |
+|---|---|
+| `Unauthorized` | the token is wrong, copy it again from @BotFather |
+| `Not Found` | the token is incomplete, copy it again from @BotFather |
+| `chat not found` | check the chat ID, and send your bot a message first |
+| `bot was blocked` | unblock the bot in Telegram |
+| `config.toml cannot be read` | look at the line it names, often a comma or a quote is missing |
+| `missing ...` or `unknown ...` | a setting in `config.toml` is misspelled |
+| `Hacker News did not return any story` | wait and run it again |
+
+## The digest comes, but the stories are wrong
+
+1. Run `python digest.py --keywords`. A keyword with 0 finds nothing today.
+2. Run it again on another day, because one day says little.
+3. Remove words that never help, and put unwanted ones into `mute`.
