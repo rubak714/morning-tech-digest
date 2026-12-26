@@ -32,3 +32,12 @@ All of them: [defects](DEFECTS.md)
 | One story cannot be loaded | no message | one story less |
 | The memory file is damaged | every run fails | old stories may come once more |
 | The secrets are missing | red run every morning | preview with a warning |
+
+## 💬 Rubaiya Asked
+
+| I asked | What changed |
+|---|---|
+| to go further than the guide | topics, memory, experiments and the dashboard came on top of the basic version |
+| to follow [guidelines for simple code](../CLAUDE.md) | code for splitting long messages was removed, because a digest of this size never needs it |
+| to say honestly who did what | the [AI assistance page](AI_ASSISTANCE.md) |
+| to be the only contributor | the memory moved to its own branch, so that no robot commits to `main` |
