@@ -135,6 +135,16 @@ The path to this digest, with its wrong turns. The [whole page](docs/FOOTPRINTS.
 | 🌩️ **What If It Breaks?** | One of 150 downloads fails, or GitHub forgets to start |
 | 💬 **Rubaiya Asked** | Four requests that changed the project |
 
+## 🧠 Decisions and their price
+
+| Decision | Why | The price |
+|---|---|---|
+| [No extra libraries](docs/DECISIONS.md#1-python-without-extra-libraries) | clone it and start | about 40 lines more code |
+| [GitHub Actions](docs/DECISIONS.md#2-github-actions-instead-of-a-server) | no server to look after | no guaranteed time |
+| [Places for each topic](docs/DECISIONS.md#3-a-fixed-number-of-places-for-each-topic) | AI cannot fill everything | some popular stories stay out |
+| [Better no message than two](docs/DECISIONS.md#4-better-no-message-than-two) | a lost answer proves nothing | a rare red run |
+| [Memory on its own branch](docs/DECISIONS.md#5-the-memory-lives-on-its-own-branch) | `main` shows only real work | one more script |
+
 ## 🚧 Limits
 
 - GitHub can start scheduled runs late when it is busy.
