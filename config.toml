@@ -1,19 +1,21 @@
 # Edit this file to make the digest yours. No code changes needed.
 
-# Stories whose title contains one of these words or phrases go under "Your topics".
-# Matching ignores case and only hits whole words, so "AI" does not match "said".
-# A plural "s" is allowed, so "LLM" also matches "LLMs".
-keywords = [
-  "AI", "A.I.", "LLM", "GPT", "Claude", "Gemini", "OpenAI", "Anthropic", "ChatGPT", "Mistral", "DeepSeek", "Qwen", "agent",
-  "machine learning", "neural network", "transformer", "RAG",
-  "Python", "data science", "Postgres", "SQL",
-  "GitHub", "open source", "API",
-  "Berlin", "Germany",
-]
-
-# Telegram allows 4096 characters per message, so keep these two to about 20 in total.
-max_matches = 7        # most stories to show under "Your topics"
-top_picks = 3          # highest-placed other stories to add; 0 sends only keyword matches
+# Telegram allows 4096 characters per message, so keep the total to about 20 stories.
+max_per_topic = 3      # most stories to show for each topic
+top_picks = 3          # highest-placed other stories to add; 0 sends only your topics
 scan = 150             # how many of the top stories to search for matches (up to 500)
 remember_days = 30     # do not send the same story again within this many days
 timezone = "Europe/Berlin"  # used for the date in the heading
+
+# Each topic has a name and a list of words or phrases to look for in story titles.
+# Matching ignores case and only hits whole words, so "AI" does not match "said".
+# A plural "s" is allowed, so "LLM" also matches "LLMs".
+# A story goes to the first topic that matches.
+[topics]
+"AI" = [
+  "AI", "A.I.", "LLM", "GPT", "Claude", "Gemini", "OpenAI", "Anthropic", "ChatGPT",
+  "Mistral", "DeepSeek", "Qwen", "agent", "machine learning", "neural network",
+  "transformer", "RAG",
+]
+"Python and data" = ["Python", "data science", "Postgres", "SQL", "GitHub", "open source", "API"]
+"Germany" = ["Berlin", "Germany"]

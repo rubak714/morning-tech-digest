@@ -99,17 +99,25 @@ def keyword_pattern(keywords):
     return re.compile(rf"(?<!\w)(?:{words})s?(?!\w)", re.IGNORECASE)
 
 
+def find_topic(title, patterns):
+    """Return the first topic with a keyword in the title, or None."""
+    return next((topic for topic, p in patterns.items() if p and p.search(title)), None)
+
+
 def pick(stories, config, seen):
-    """Split unseen stories into (keyword matches by score, other top stories)."""
-    pattern = keyword_pattern(config["keywords"])
-    matches, others = [], []
+    """Split unseen stories into ({topic: best matches}, highest-placed other stories)."""
+    patterns = {topic: keyword_pattern(words) for topic, words in config["topics"].items()}
+    by_topic = {topic: [] for topic in patterns}
+    others = []
     for story in stories:
         if str(story["id"]) in seen:
             continue
-        hit = pattern and pattern.search(story["title"])
-        (matches if hit else others).append(story)
-    matches.sort(key=lambda s: s.get("score", 0), reverse=True)
-    return matches[: config["max_matches"]], others[: config["top_picks"]]
+        topic = find_topic(story["title"], patterns)
+        (by_topic[topic] if topic else others).append(story)
+    for topic, matches in by_topic.items():
+        matches.sort(key=lambda s: s.get("score", 0), reverse=True)
+        by_topic[topic] = matches[: config["max_per_topic"]]
+    return by_topic, others[: config["top_picks"]]
 
 
 # --- Formatting -------------------------------------------------------------
@@ -131,14 +139,14 @@ def story_html(number, story):
     )
 
 
-def build_message(matches, picks, today):
+def build_message(by_topic, picks, today):
     """Return the digest as Telegram HTML."""
     blocks = [f"<b>Morning Tech Digest</b>\n{today:%A}, {today.day} {today:%B %Y}"]
     number = 1
-    for heading, stories in (("Your topics", matches), ("Also on the front page", picks)):
+    for heading, stories in [*by_topic.items(), ("Also on the front page", picks)]:
         for position, story in enumerate(stories):
             block = story_html(number, story)
-            blocks.append(f"<b>{heading}</b>\n\n{block}" if position == 0 else block)
+            blocks.append(f"<b>{html.escape(heading)}</b>\n\n{block}" if position == 0 else block)
             number += 1
     if number == 1:
         blocks.append("No new stories matched your topics today.")
@@ -223,17 +231,18 @@ def run(dry_run, config, state_path):
 
     today = current_date(config["timezone"])
     seen = load_seen(state_path, today, config["remember_days"])
-    stories = fetch_stories(config["scan"])
-    matches, picks = pick(stories, config, seen)
-    message = build_message(matches, picks, today)
+    front_page = fetch_stories(config["scan"])
+    by_topic, picks = pick(front_page, config, seen)
+    message = build_message(by_topic, picks, today)
 
     if dry_run:
         print(to_plain_text(message))
         return
     send(token, chat_id, message)
+    matches = [story for stories in by_topic.values() for story in stories]
     save_seen(state_path, seen, matches + picks, today)
     print(
-        f"Stories checked: {len(stories)}. "
+        f"Stories checked: {len(front_page)}. "
         f"Sent {len(matches)} matching and {len(picks)} other."
     )
 

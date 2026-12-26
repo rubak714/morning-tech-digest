@@ -12,8 +12,8 @@ import digest
 
 TODAY = date(2026, 1, 5)
 CONFIG = {
-    "keywords": ["AI", "LLM", "C++", "machine learning"],
-    "max_matches": 2,
+    "topics": {"AI": ["AI", "LLM", "machine learning"], "Code": ["C++"]},
+    "max_per_topic": 2,
     "top_picks": 1,
     "scan": 50,
     "remember_days": 30,
@@ -56,19 +56,21 @@ def network(monkeypatch):
     ("A machine for learning", False),
 ])
 def test_keywords_match_whole_words(title, expected):
-    assert bool(digest.keyword_pattern(CONFIG["keywords"]).search(title)) is expected
+    assert bool(digest.keyword_pattern(["AI", "LLM", "C++", "machine learning"]).search(title)) is expected
 
 
 def test_pick_ranks_matches_limits_both_lists_and_skips_seen():
     stories = [story(1, "Boats"), story(2, "AI one", score=5), story(3, "AI two", score=90),
                story(4, "AI three", score=50), story(5, "AI sent", score=999), story(6, "Cars")]
-    matches, picks = digest.pick(stories, CONFIG, {"5": "2026-01-04"})
-    assert [s["id"] for s in matches] == [3, 4]
+    by_topic, picks = digest.pick(stories, CONFIG, {"5": "2026-01-04"})
+    assert [s["id"] for s in by_topic["AI"]] == [3, 4]
+    assert by_topic["Code"] == []
     assert [s["id"] for s in picks] == [1]
 
 
-def test_no_keywords_still_sends_top_stories():
-    assert digest.pick([story(1)], CONFIG | {"keywords": []}, {}) == ([], [story(1)])
+def test_empty_topic_still_sends_top_stories():
+    config = CONFIG | {"topics": {"AI": []}}
+    assert digest.pick([story(1)], config, {}) == ({"AI": []}, [story(1)])
 
 
 def test_fetch_drops_jobs_dead_deleted_and_missing(monkeypatch):
@@ -95,7 +97,7 @@ def test_ask_hn_links_to_discussion():
 
 
 def test_empty_digest_says_so():
-    assert "No new stories" in digest.build_message([], [], TODAY)
+    assert "No new stories" in digest.build_message({"AI": []}, [], TODAY)
 
 
 def test_plain_text_has_links_and_no_tags():
@@ -188,5 +190,16 @@ def shipped_config():
 
 
 def test_shipped_keywords_find_ai_written_with_dots():
-    title = "A New A.I. Find in a 1968 Photo from Space"
-    assert digest.keyword_pattern(shipped_config()["keywords"]).search(title)
+    by_topic, _ = digest.pick([story(1, "A New A.I. Find in a 1968 Photo")], shipped_config(), {})
+    assert len(by_topic["AI"]) == 1
+
+
+def test_story_goes_to_the_first_matching_topic():
+    by_topic, _ = digest.pick([story(1, "AI writes C++")], CONFIG, {})
+    assert (len(by_topic["AI"]), len(by_topic["Code"])) == (1, 0)
+
+
+def test_message_has_a_heading_only_for_topics_with_stories():
+    message = digest.build_message({"AI": [story(1)], "R&D": [], "Q&A": [story(2)]}, [], TODAY)
+    assert "<b>AI</b>" in message and "<b>Q&amp;A</b>" in message
+    assert "R&amp;D" not in message
