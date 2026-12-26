@@ -70,3 +70,14 @@ flowchart TD
 ```
 
 A red run at 07:17 is not the end: the run at 08:47 tries again.
+
+## The memory
+
+`seen.json` holds the number of each sent story and the day it was sent:
+
+```json
+{"51002896": "2026-12-26"}
+```
+
+Entries older than 30 days are dropped at the next run, so the file stays small. It lives on the branch
+`digest-state`, which appears after the first real send. `main` holds only work done on the project.
