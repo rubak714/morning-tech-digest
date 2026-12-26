@@ -271,3 +271,10 @@ def test_largest_allowed_digest_fits_in_one_message():
     stories = [story(i, url=f"https://{'a' * 40}.com/{i}", **long) for i in range(20)]
     message = digest.build_message({"AI": stories}, [], TODAY)
     assert len(digest.re.sub("<[^>]+>", "", message)) <= 4096
+
+
+def test_damaged_memory_does_not_stop_the_digest(tmp_path, capsys):
+    path = tmp_path / "seen.json"
+    path.write_text('{"1": "2026-01-', encoding="utf-8")
+    assert digest.load_seen(path, TODAY, 30) == {}
+    assert "damaged" in capsys.readouterr().err

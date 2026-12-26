@@ -188,7 +188,11 @@ def load_seen(path, today, days):
     if not path.exists():
         return {}
     cutoff = today - timedelta(days=days)
-    seen = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        seen = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        print(f"{path.name} is damaged, starting with an empty memory.", file=sys.stderr)
+        return {}
     return {i: sent for i, sent in seen.items() if date.fromisoformat(sent) >= cutoff}
 
 
