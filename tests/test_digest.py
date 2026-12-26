@@ -258,3 +258,16 @@ def test_misspelled_setting_is_reported(tmp_path):
     path = write_config(tmp_path, lambda t: t.replace("top_picks", "top_pick"))
     with pytest.raises(digest.DigestError, match="missing top_picks, unknown top_pick"):
         digest.load_config(path)
+
+
+def test_too_many_stories_for_one_message_are_refused(tmp_path):
+    path = write_config(tmp_path, lambda t: t.replace("max_per_topic = 3", "max_per_topic = 9"))
+    with pytest.raises(digest.DigestError, match="up to 39 stories do not fit"):
+        digest.load_config(path)
+
+
+def test_largest_allowed_digest_fits_in_one_message():
+    long = {"title": "W" * 80, "score": 10_000, "descendants": 10_000}  # 80 is the HN title limit
+    stories = [story(i, url=f"https://{'a' * 40}.com/{i}", **long) for i in range(20)]
+    message = digest.build_message({"AI": stories}, [], TODAY)
+    assert len(digest.re.sub("<[^>]+>", "", message)) <= 4096

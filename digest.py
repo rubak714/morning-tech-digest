@@ -28,6 +28,7 @@ HN_API = "https://hacker-news.firebaseio.com/v0"
 HN_ITEM = "https://news.ycombinator.com/item?id={}"
 TELEGRAM_API = "https://api.telegram.org/bot{}/{}"
 ATTEMPTS = 4
+MAX_STORIES = 20  # keeps the message under the Telegram limit of 4096 characters
 SETTINGS = {
     "topics", "mute", "max_per_topic", "top_picks", "scan", "remember_days", "timezone",
 }  # fmt: skip
@@ -244,6 +245,12 @@ def load_config(path):
         problems = [f"missing {name}" for name in sorted(missing)]
         problems += [f"unknown {name}" for name in sorted(unknown)]
         raise DigestError(f"{path.name}: {', '.join(problems)}")
+    most = len(config["topics"]) * config["max_per_topic"] + config["top_picks"]
+    if most > MAX_STORIES:
+        raise DigestError(
+            f"{path.name}: up to {most} stories do not fit in one Telegram message. "
+            f"Lower max_per_topic or top_picks to stay at {MAX_STORIES} or fewer."
+        )
     return config
 
 
