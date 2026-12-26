@@ -20,3 +20,9 @@ Every decision costs something. This page says what.
 - **Instead of:** the stories with the most points.
 - **Why:** AI took [seven of nine places](EXPERIMENTS.md#why-not-simply-send-the-stories-with-the-most-points).
 - **The price:** some very popular stories stay out.
+
+## 4. Better no message than two
+
+- **Instead of:** sending again whenever the answer is missing.
+- **Why:** when the connection drops after sending, nobody knows whether the message arrived.
+- **The price:** in that rare case the run turns red, and the run at 08:47 may send a second copy.
