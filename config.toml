@@ -4,7 +4,7 @@
 # Matching ignores case and only hits whole words, so "AI" does not match "said".
 # A plural "s" is allowed, so "LLM" also matches "LLMs".
 keywords = [
-  "AI", "A.I.", "LLM", "GPT", "Claude", "Gemini", "OpenAI", "Anthropic", "agent",
+  "AI", "A.I.", "LLM", "GPT", "Claude", "Gemini", "OpenAI", "Anthropic", "ChatGPT", "Mistral", "DeepSeek", "Qwen", "agent",
   "machine learning", "neural network", "transformer", "RAG",
   "Python", "data science", "Postgres", "SQL",
   "GitHub", "open source", "API",
