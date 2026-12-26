@@ -1,8 +1,8 @@
 # ☕ Morning Tech Digest
 
 **What happened in tech while I was asleep?** This small Python program reads the top 150 stories on Hacker
-News, sorts them by my topics, and writes one short Telegram message. It runs on GitHub every morning,
-without a server and for 0 €.
+News, sorts them by my topics, and writes one short Telegram message. It is scheduled on GitHub for
+every morning, without a server and for 0 €.
 
 [![Tests](https://github.com/rubak714/morning-tech-digest/actions/workflows/tests.yml/badge.svg)](https://github.com/rubak714/morning-tech-digest/actions/workflows/tests.yml)
 [![Morning digest](https://github.com/rubak714/morning-tech-digest/actions/workflows/digest.yml/badge.svg)](https://github.com/rubak714/morning-tech-digest/actions/workflows/digest.yml)
@@ -19,8 +19,8 @@ without a server and for 0 €.
 *Real stories from 26 December 2026.*
 
 > [!IMPORTANT]
-> **Not proven yet:** the digest runs on GitHub as a preview, but no message has reached a real Telegram
-> chat so far. An AI assistant wrote most of this project, and I say
+> **Not proven yet:** the digest runs on GitHub as a preview, started by hand. No message has reached a real
+> Telegram chat so far, and the schedule has not started a run yet. An AI assistant wrote most of this project, and I say
 > [exactly which parts](docs/AI_ASSISTANCE.md).
 
 ⏱️ **In a hurry?** Look at the [results](#-results), the [experiments](docs/EXPERIMENTS.md) and the
