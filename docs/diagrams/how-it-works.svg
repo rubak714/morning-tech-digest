@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">How Morning Tech Digest works</title>
+<desc id="d">Twice each morning GitHub Actions can start the digest. It reads 150 stories from Hacker News, sorts them by topic, and sends one message to Telegram. The list of sent stories is kept on a separate branch. A dashboard is attached to the run. Below: the six questions asked about every story.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+<linearGradient id="hn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB923C"/><stop offset="1" stop-color="#C2410C"/></linearGradient>
+<linearGradient id="py" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22B8E6"/><stop offset="1" stop-color="#0369A1"/></linearGradient>
+<linearGradient id="mem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#6D28D9"/></linearGradient>
+<linearGradient id="dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EC4899"/><stop offset="1" stop-color="#BE185D"/></linearGradient>
+<linearGradient id="clk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1200" height="650" rx="20" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="290" y="28" width="620" height="380" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="600" y="58" font-size="17" fill="#1D4ED8" font-weight="700" text-anchor="middle">GITHUB ACTIONS</text>
+<text x="600" y="79" font-size="13" fill="#475569" font-weight="400" text-anchor="middle">a free computer that starts, works for a few seconds and disappears</text>
+<rect x="320" y="100" width="200" height="92" rx="14" fill="url(#clk)" />
+<circle cx="350" cy="146" r="14" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M350 138V146L356 150" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<text x="376" y="140" font-size="15" fill="#fff" font-weight="700" text-anchor="start">07:17 in Berlin</text>
+<text x="376" y="162" font-size="13" fill="#fff" font-weight="400" text-anchor="start">08:47 second try</text>
+<rect x="36" y="226" width="190" height="120" rx="14" fill="url(#hn)" />
+<text x="131" y="268" font-size="30" fill="#fff" font-weight="700" text-anchor="middle">Y</text>
+<text x="131" y="300" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">Hacker News</text>
+<text x="131" y="322" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">top 150 stories</text>
+<rect x="320" y="226" width="340" height="120" rx="14" fill="url(#py)" />
+<text x="490" y="258" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">digest.py</text>
+<rect x="336" y="276" width="71" height="44" rx="9" fill="#ffffff" fill-opacity="0.18"/>
+<text x="371.5" y="303" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">read</text>
+<rect x="415" y="276" width="71" height="44" rx="9" fill="#ffffff" fill-opacity="0.18"/>
+<text x="450.5" y="303" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">clean</text>
+<rect x="494" y="276" width="71" height="44" rx="9" fill="#ffffff" fill-opacity="0.18"/>
+<text x="529.5" y="303" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">sort</text>
+<rect x="573" y="276" width="71" height="44" rx="9" fill="#ffffff" fill-opacity="0.18"/>
+<text x="608.5" y="303" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">write</text>
+<rect x="700" y="226" width="180" height="120" rx="14" fill="url(#mem)" />
+<text x="790" y="262" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">Memory</text>
+<text x="790" y="286" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">branch digest-state</text>
+<text x="790" y="308" font-size="12.5" fill="#fff" font-weight="400" text-anchor="middle">sent in the last 30 days</text>
+<rect x="700" y="100" width="180" height="92" rx="14" fill="url(#dash)" />
+<rect x="722" y="143" width="8" height="18" rx="2" fill="#fff"/>
+<rect x="734" y="131" width="8" height="30" rx="2" fill="#fff"/>
+<rect x="746" y="137" width="8" height="24" rx="2" fill="#fff"/>
+<text x="768" y="142" font-size="15" fill="#fff" font-weight="700" text-anchor="start">Dashboard</text>
+<text x="768" y="163" font-size="12.5" fill="#fff" font-weight="400" text-anchor="start">one HTML file</text>
+<rect x="974" y="226" width="190" height="120" rx="14" fill="url(#tg)" />
+<path d="M1051 262L1089 246L1081 280L1069 271L1062 279L1061 268z" fill="#fff"/>
+<text x="1069" y="306" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">Telegram</text>
+<text x="1069" y="328" font-size="13" fill="#fff" font-weight="400" text-anchor="middle">one short message</text>
+<path d="M226 286H312" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<text x="269" y="276" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">HTTPS</text>
+<path d="M420 192V218" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<path d="M660 286H692" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<path d="M600 226V146H692" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<path d="M490 346V384H1069V354" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<rect x="560" y="373" width="150" height="22" rx="4" fill="#EFF6FF" />
+<text x="635" y="389" font-size="12.5" fill="#1D4ED8" font-weight="700" text-anchor="middle">Telegram Bot API</text>
+<text x="600" y="452" font-size="16" fill="#334155" font-weight="700" text-anchor="middle">SIX QUESTIONS ABOUT EVERY STORY</text>
+<rect x="36" y="474" width="163" height="130" rx="14" fill="#fff" stroke="#C2410C" stroke-width="2"/>
+<circle cx="117" cy="502" r="16" fill="#C2410C"/>
+<text x="117" y="508" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="117" y="548" font-size="15.5" fill="#0F172A" font-weight="700" text-anchor="middle">A real story?</text>
+<text x="117" y="574" font-size="12.5" fill="#475569" font-weight="400" text-anchor="middle">no jobs, nothing deleted</text>
+<path d="M201 539H226" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<rect x="229" y="474" width="163" height="130" rx="14" fill="#fff" stroke="#6D28D9" stroke-width="2"/>
+<circle cx="310" cy="502" r="16" fill="#6D28D9"/>
+<text x="310" y="508" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="310" y="548" font-size="15.5" fill="#0F172A" font-weight="700" text-anchor="middle">Sent before?</text>
+<text x="310" y="574" font-size="12.5" fill="#475569" font-weight="400" text-anchor="middle">not again for 30 days</text>
+<path d="M394 539H419" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<rect x="422" y="474" width="163" height="130" rx="14" fill="#fff" stroke="#BE185D" stroke-width="2"/>
+<circle cx="503" cy="502" r="16" fill="#BE185D"/>
+<text x="503" y="508" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="503" y="548" font-size="15.5" fill="#0F172A" font-weight="700" text-anchor="middle">Same link twice?</text>
+<text x="503" y="574" font-size="12.5" fill="#475569" font-weight="400" text-anchor="middle">once is enough</text>
+<path d="M587 539H612" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<rect x="615" y="474" width="163" height="130" rx="14" fill="#fff" stroke="#475569" stroke-width="2"/>
+<circle cx="696" cy="502" r="16" fill="#475569"/>
+<text x="696" y="508" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="696" y="548" font-size="15.5" fill="#0F172A" font-weight="700" text-anchor="middle">A muted word?</text>
+<text x="696" y="574" font-size="12.5" fill="#475569" font-weight="400" text-anchor="middle">then never</text>
+<path d="M780 539H805" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<rect x="808" y="474" width="163" height="130" rx="14" fill="#fff" stroke="#1D4ED8" stroke-width="2"/>
+<circle cx="889" cy="502" r="16" fill="#1D4ED8"/>
+<text x="889" y="508" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="889" y="548" font-size="15.5" fill="#0F172A" font-weight="700" text-anchor="middle">Which topic?</text>
+<text x="889" y="574" font-size="12.5" fill="#475569" font-weight="400" text-anchor="middle">whole words only</text>
+<path d="M973 539H998" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#m)" />
+<rect x="1001" y="474" width="163" height="130" rx="14" fill="#fff" stroke="#047857" stroke-width="2"/>
+<circle cx="1082" cy="502" r="16" fill="#047857"/>
+<text x="1082" y="508" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">6</text>
+<text x="1082" y="548" font-size="15.5" fill="#0F172A" font-weight="700" text-anchor="middle">Among the best?</text>
+<text x="1082" y="574" font-size="12.5" fill="#475569" font-weight="400" text-anchor="middle">three per topic</text>
+</svg>
