@@ -28,6 +28,9 @@ HN_API = "https://hacker-news.firebaseio.com/v0"
 HN_ITEM = "https://news.ycombinator.com/item?id={}"
 TELEGRAM_API = "https://api.telegram.org/bot{}/{}"
 ATTEMPTS = 4
+SETTINGS = {
+    "topics", "mute", "max_per_topic", "top_picks", "scan", "remember_days", "timezone",
+}  # fmt: skip
 
 
 class DigestError(Exception):
@@ -232,9 +235,16 @@ def print_chat_id():
 
 def load_config(path):
     try:
-        return tomllib.loads(path.read_text(encoding="utf-8"))
+        config = tomllib.loads(path.read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as error:
         raise DigestError(f"{path.name} cannot be read: {error}") from None
+    missing = SETTINGS - config.keys()
+    unknown = config.keys() - SETTINGS
+    if missing or unknown:
+        problems = [f"missing {name}" for name in sorted(missing)]
+        problems += [f"unknown {name}" for name in sorted(unknown)]
+        raise DigestError(f"{path.name}: {', '.join(problems)}")
+    return config
 
 
 def current_date(timezone):

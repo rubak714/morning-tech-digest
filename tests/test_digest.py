@@ -252,3 +252,9 @@ def test_typing_mistake_in_config_names_the_line(tmp_path):
     path = write_config(tmp_path, lambda t: t.replace('"Germany"]', '"Germany"'))
     with pytest.raises(digest.DigestError, match="config.toml cannot be read.*(line|end)"):
         digest.load_config(path)
+
+
+def test_misspelled_setting_is_reported(tmp_path):
+    path = write_config(tmp_path, lambda t: t.replace("top_picks", "top_pick"))
+    with pytest.raises(digest.DigestError, match="missing top_picks, unknown top_pick"):
+        digest.load_config(path)
