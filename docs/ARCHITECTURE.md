@@ -40,3 +40,33 @@ sequenceDiagram
 
 The order at the end matters. If Telegram says no, nothing is written down, and the next attempt can send
 the same stories.
+
+## What happens when something fails
+
+```mermaid
+flowchart TD
+  S[07:17 run] --> Q{Did GitHub start it?}
+  Q -- no --> R[08:47 run]
+  Q -- yes --> B{Is a bot set up?}
+  R --> Z{Already sent today?}
+  Z -- yes --> OK2[stop, nothing to do]
+  Z -- no --> B
+  B -- no --> P[preview and a warning]
+  B -- yes --> H{Does Hacker News answer?}
+  H -- one story fails --> K[skip that story] --> T
+  H -- not at all --> F[red run]
+  H -- yes --> T{Does Telegram accept it?}
+  T -- busy --> W[wait as long as it asks, up to 4 tries] --> T
+  T -- refused --> F
+  T -- yes --> OK[sent and remembered]
+  classDef ask fill:#DBEAFE,stroke:#1D4ED8,color:#111827
+  classDef bad fill:#FEE2E2,stroke:#B91C1C,color:#111827
+  classDef good fill:#DCFCE7,stroke:#15803D,color:#111827
+  classDef calm fill:#FEF3C7,stroke:#B45309,color:#111827
+  class Q,Z,B,H,T ask
+  class F bad
+  class OK,OK2 good
+  class P,K,W,R,S calm
+```
+
+A red run at 07:17 is not the end: the run at 08:47 tries again.
