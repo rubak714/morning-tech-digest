@@ -20,3 +20,8 @@ def test_tiles_show_the_counts(page):
 def test_topic_bar_separates_sent_and_left_out(page):
     assert "🤖 AI: 3 in the digest" in page
     assert "🤖 AI: 23 left out" in page
+
+
+def test_keyword_bars_leave_out_words_without_a_story(page):
+    assert "<span>LLM</span>" in page
+    assert "<span>Kubernetes</span>" not in page

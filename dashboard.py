@@ -40,6 +40,8 @@ section { background: var(--card); border: 1px solid var(--line); border-radius:
 .c3 { --hue: var(--c3); } .c4 { --hue: var(--c4); }
 .in { background: var(--hue, var(--soft)); }
 .out { background: color-mix(in srgb, var(--hue, var(--soft)) 35%, var(--card)); }
+.tight .row { margin-top: 5px; grid-template-columns: 120px 1fr; }
+.tight .bar i { height: 14px; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; color: var(--soft); }
 .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px;
   margin-right: 6px; }
@@ -93,11 +95,36 @@ def topic_bars(matched, sent):
     )
 
 
+def keyword_bars(front_page, config, limit=10):
+    """The keywords that found the most stories, in the colour of their topic."""
+    hits = [
+        (count, word, number)
+        for number, words in enumerate(digest.count_keywords(front_page, config).values(), 1)
+        for word, count in words.items()
+        if count
+    ]
+    hits.sort(key=lambda hit: -hit[0])
+    most = hits[0][0] if hits else 1
+    rows = "".join(
+        f'<div class="row c{number}"><span>{html.escape(word)}</span><div class="bar">'
+        f'<i class="in" style="width:{count / most:.1%}"></i><em>{count}</em></div></div>'
+        for count, word, number in hits[:limit]
+    )
+    return (
+        '<section class="half tight"><h2>Keywords that did the work</h2>'
+        f"<p>Titles with each word, in the colour of its topic</p>{rows}</section>"
+    )
+
+
 def build_page(front_page, config, today):
     everything = config | {"max_per_topic": len(front_page)}
     matched, _ = digest.pick(front_page, everything, seen={})
     sent, _ = digest.pick(front_page, config, seen={})
-    cards = [*tiles(front_page, matched, sent), topic_bars(matched, sent)]
+    cards = [
+        *tiles(front_page, matched, sent),
+        topic_bars(matched, sent),
+        keyword_bars(front_page, config),
+    ]
     return f"""<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
