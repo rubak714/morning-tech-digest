@@ -38,7 +38,7 @@ jobs:
         id: time
         run: |
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            python digest.py --due | tee -a "$GITHUB_OUTPUT"
+            python digest.py --due >> "$GITHUB_OUTPUT"
           else
             echo "due=true" >> "$GITHUB_OUTPUT" # started by hand
           fi
