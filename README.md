@@ -121,64 +121,50 @@ Each tool has one clear job:
 
 Why it is built this way, and what each choice costs: [decisions](docs/DECISIONS.md)
 
-## 🚀 Start it
+## 🚀 Try it yourself
 
-It needs Python 3.11 or newer and nothing else. No bot and no account are needed for this part.
+You need [Python](https://www.python.org/downloads/) 3.11 or newer. Nothing else, and no account.
 
 ```bash
-git clone https://github.com/rubak714/morning-tech-digest.git
+git clone https://github.com/rubak714/morning-tech-digest
 cd morning-tech-digest
-python digest.py --sample       # saved stories, works offline
-python digest.py --dry-run      # the stories of right now, sends nothing
-python dashboard.py             # writes dashboard.html, open it in a browser
+python digest.py --sample
 ```
 
+This prints the digest from the saved stories. It works without internet.
+
 <details>
-<summary>📸 This is what the preview prints</summary>
-
-![A digest with four AI, infrastructure, Python and front page sections in the terminal](docs/screenshots/digest.png)
-
-</details>
-
-## 📬 Get it on Telegram
-
-1. In Telegram, message [@BotFather](https://t.me/BotFather), send `/newbot` and follow the prompts. It
-   gives you a bot token. Treat it like a password.
-2. Open your new bot and send it any message.
-3. Run `python digest.py --chat-id` and paste the token when asked. It prints your chat ID.
-4. In your GitHub repository, open **Settings > Secrets and variables > Actions** and add two repository
-   secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
-5. Open **Actions > Morning digest > Run workflow** to send the first one now.
-
-In your own copy, enable workflows in the **Actions** tab first. Until the secrets are saved, every run is a preview
-with a warning. If something does not work: [troubleshooting](docs/TROUBLESHOOTING.md)
-
-## 🎯 Make it yours
-
-All settings are in [`config.toml`](config.toml): topics, keywords, muted words, and how many stories each topic may
-send. This command shows which keywords earn their place:
+<summary>⚙️ More commands, and how to choose your own topics</summary>
 
 ```bash
-python digest.py --keywords
+python digest.py --dry-run       # the stories of right now, sends nothing
+python digest.py --keywords      # which of your words find something today?
+python dashboard.py              # writes dashboard.html, open it in a browser
 ```
 
-<details>
-<summary>📸 The keyword report for the saved stories</summary>
+Topics, words and limits are in [`config.toml`](config.toml). You can change them without touching the code.
 
-![Keyword report: AI found 11 stories, LLM and Claude five each, Linux three, and many keywords none](docs/screenshots/keywords.png)
-
-</details>
-
-## 🧪 Tests
+The tests:
 
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-More than 60 tests check the choice of stories, retries, settings, memory, dashboard and even the links on
-this page. They need no network and no bot. GitHub runs them on every push, on Linux and Windows. What
-passed, and what is not tested yet: [test results](docs/TEST_RESULTS.md)
+</details>
+
+### 📬 Get it on Telegram
+
+1. In Telegram, message [@BotFather](https://t.me/BotFather) and send `/newbot`. You get a **bot token**. Treat it
+   like a password.
+2. Open your new bot and send it any message.
+3. Run `python digest.py --chat-id` and paste the token when it asks. It prints your **chat ID**.
+4. In your GitHub repository, open **Settings > Secrets and variables > Actions**. Add two secrets with the names
+   `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+5. Open **Actions > Morning digest > Run workflow**. The first message arrives.
+
+If something does not work: [troubleshooting](docs/TROUBLESHOOTING.md). How the token is protected:
+[security notes](SECURITY.md)
 
 ## 👣 Rubaiya's Engineering Footprints
 
