@@ -71,17 +71,20 @@ Every run also draws the [dashboard](docs/screenshots/dashboard.png) at the top 
 
 ## 🧩 How it works
 
-![Block diagram: GitHub Actions starts digest.py, which reads Hacker News, sorts the stories, writes to Telegram, keeps its memory on a branch and draws a dashboard](docs/diagrams/how-it-works.svg)
+![Diagram: GitHub Actions starts digest.py, which reads Hacker News, sorts the stories, writes to Telegram, keeps its memory on a branch and draws a dashboard](docs/diagrams/how-it-works.svg)
 
-| Part | Job |
-|---|---|
-| Hacker News API | gives the list of top stories and the details of each one |
-| `digest.py` | cleans the list, sorts it by topic, writes and sends the message |
-| `config.toml` | my topics, keywords and limits |
-| Memory | remembers for 30 days what was sent, on a branch of its own |
-| Dashboard | shows what each topic found and what was left out |
+The same way in words, step by step:
 
-One morning step by step, and what happens when something fails: [architecture](docs/ARCHITECTURE.md)
+<table>
+<tr><th width="280" align="left">Step</th><th width="560" align="left">What happens</th></tr>
+<tr><td>1. Start</td><td>GitHub starts the program. There is one try every hour, and only the first one after 6:00 does the work.</td></tr>
+<tr><td>2. Read</td><td>It loads 150 stories, 20 at the same time. This takes about one second.</td></tr>
+<tr><td>3. Clean</td><td>Job ads, deleted stories, double links and stories I already got are removed.</td></tr>
+<tr><td>4. Sort</td><td>It looks for my words in the titles and puts each story under one topic.</td></tr>
+<tr><td>5. Send</td><td>It writes one message. Only when Telegram says yes, it remembers the stories.</td></tr>
+</table>
+
+More pictures, also of what happens when something fails: [architecture](docs/ARCHITECTURE.md)
 
 ## 📊 Results
 
