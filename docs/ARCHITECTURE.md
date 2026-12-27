@@ -4,14 +4,15 @@
 
 ## The parts
 
-| Part | Job |
-|---|---|
-| [`digest.py`](../digest.py) | reads the stories, picks them, writes the message, sends it |
-| [`config.toml`](../config.toml) | topics, keywords, muted words and limits, the only file to edit |
-| [`dashboard.py`](../dashboard.py) | draws one HTML page with the numbers of the day |
-| [`scripts/state.sh`](../scripts/state.sh) | loads and saves the list of sent stories on its own branch |
-| [`digest.yml`](../.github/workflows/digest.yml) | starts everything in the morning or by hand |
-| [`tests.yml`](../.github/workflows/tests.yml) | tests every push on Linux and Windows |
+<table>
+<tr><th width="280" align="left">Part</th><th width="560" align="left">Job</th></tr>
+<tr><td><a href="../digest.py"><code>digest.py</code></a></td><td>reads the stories, picks them, writes the message, sends it</td></tr>
+<tr><td><a href="../config.toml"><code>config.toml</code></a></td><td>topics, keywords, muted words and limits, the only file to edit</td></tr>
+<tr><td><a href="../dashboard.py"><code>dashboard.py</code></a></td><td>draws one HTML page with the numbers of the day</td></tr>
+<tr><td><a href="../scripts/state.sh"><code>scripts/state.sh</code></a></td><td>loads and saves the list of sent stories on its own branch</td></tr>
+<tr><td><a href="../.github/workflows/digest.yml"><code>digest.yml</code></a></td><td>starts everything in the morning or by hand</td></tr>
+<tr><td><a href="../.github/workflows/tests.yml"><code>tests.yml</code></a></td><td>tests every push on Linux and Windows</td></tr>
+</table>
 
 ## One morning, step by step
 

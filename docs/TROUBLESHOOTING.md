@@ -22,15 +22,16 @@ flowchart TD
 
 ## What the error means
 
-| The line says | What to do |
-|---|---|
-| `Unauthorized` | the token is wrong, copy it again from @BotFather |
-| `Not Found` | the token is incomplete, copy it again from @BotFather |
-| `chat not found` | check the chat ID, and send your bot a message first |
-| `bot was blocked` | unblock the bot in Telegram |
-| `config.toml cannot be read` | look at the line it names, often a comma or a quote is missing |
-| `missing ...` or `unknown ...` | a setting in `config.toml` is misspelled |
-| `Hacker News did not return any story` | wait and run it again |
+<table>
+<tr><th width="280" align="left">The line says</th><th width="560" align="left">What to do</th></tr>
+<tr><td><code>Unauthorized</code></td><td>the token is wrong, copy it again from @BotFather</td></tr>
+<tr><td><code>Not Found</code></td><td>the token is incomplete, copy it again from @BotFather</td></tr>
+<tr><td><code>chat not found</code></td><td>check the chat ID, and send your bot a message first</td></tr>
+<tr><td><code>bot was blocked</code></td><td>unblock the bot in Telegram</td></tr>
+<tr><td><code>config.toml cannot be read</code></td><td>look at the line it names, often a comma or a quote is missing</td></tr>
+<tr><td><code>missing ...</code> or <code>unknown ...</code></td><td>a setting in <code>config.toml</code> is misspelled</td></tr>
+<tr><td><code>Hacker News did not return any story</code></td><td>wait and run it again</td></tr>
+</table>
 
 ## The digest comes, but the stories are wrong
 

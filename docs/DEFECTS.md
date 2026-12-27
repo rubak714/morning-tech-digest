@@ -4,27 +4,30 @@ Real defects of this project. Before each one was found, everything looked fine.
 
 ## In choosing stories
 
-| Defect | How it was found | What changed |
-|---|---|---|
-| *"A New A.I. Find in a 1968 Photo from Space"* was not an AI story | reading 499 real titles | `A.I.` is a keyword too |
-| `open source` did not find *Open-source*, although three titles had it | the keyword report showed a 0 that made no sense | a space in a keyword also matches a hyphen |
-| `backdoor` did not find *backdoored* | comparing two ways of searching | both forms are in the list |
-| The same link appeared twice when two people had posted it | two pairs among 499 stories | a link is shown once |
-| AI filled seven of nine places | [an experiment](EXPERIMENTS.md#why-not-simply-send-the-stories-with-the-most-points) | every topic has its own places |
+<table>
+<tr><th width="180" align="left">Defect</th><th width="330" align="left">How it was found</th><th width="330" align="left">What changed</th></tr>
+<tr><td><i>"A New A.I. Find in a 1968 Photo from Space"</i> was not an AI story</td><td>reading 499 real titles</td><td><code>A.I.</code> is a keyword too</td></tr>
+<tr><td><code>open source</code> did not find <i>Open-source</i>, although three titles had it</td><td>the keyword report showed a 0 that made no sense</td><td>a space in a keyword also matches a hyphen</td></tr>
+<tr><td><code>backdoor</code> did not find <i>backdoored</i></td><td>comparing two ways of searching</td><td>both forms are in the list</td></tr>
+<tr><td>The same link appeared twice when two people had posted it</td><td>two pairs among 499 stories</td><td>a link is shown once</td></tr>
+<tr><td>AI filled seven of nine places</td><td><a href="EXPERIMENTS.md#why-not-simply-send-the-stories-with-the-most-points">an experiment</a></td><td>every topic has its own places</td></tr>
+</table>
 
 ## In running every morning
 
-| Defect | How it was found | What changed |
-|---|---|---|
-| The morning runs came in the afternoon | the list of runs, [seven hours late](EXPERIMENTS.md#how-late-does-github-start-a-planned-run) | one attempt every hour, and only the first one after 6:00 sends |
-| One story that failed to load stopped the whole digest | asking what happens if one of 150 downloads fails | that story is skipped, and the log says so |
-| A damaged memory file stopped every later run | cutting the file in half on purpose | it starts again with an empty memory |
-| A misspelled setting ended in a Python error message | misspelling one on purpose | the message names the setting |
-| The daily memory commits would have made a robot a contributor | reading the first workflow again | the memory has [its own branch](DECISIONS.md#5-the-memory-lives-on-its-own-branch) |
+<table>
+<tr><th width="180" align="left">Defect</th><th width="330" align="left">How it was found</th><th width="330" align="left">What changed</th></tr>
+<tr><td>The morning runs came in the afternoon</td><td>the list of runs, <a href="EXPERIMENTS.md#how-late-does-github-start-a-planned-run">seven hours late</a></td><td>one attempt every hour, and only the first one after 6:00 sends</td></tr>
+<tr><td>One story that failed to load stopped the whole digest</td><td>asking what happens if one of 150 downloads fails</td><td>that story is skipped, and the log says so</td></tr>
+<tr><td>A damaged memory file stopped every later run</td><td>cutting the file in half on purpose</td><td>it starts again with an empty memory</td></tr>
+<tr><td>A misspelled setting ended in a Python error message</td><td>misspelling one on purpose</td><td>the message names the setting</td></tr>
+<tr><td>The daily memory commits would have made a robot a contributor</td><td>reading the first workflow again</td><td>the memory has <a href="DECISIONS.md#5-the-memory-lives-on-its-own-branch">its own branch</a></td></tr>
+</table>
 
 ## In measuring
 
-| Defect | How it was found | What changed |
-|---|---|---|
-| The first version of the keyword experiment reported 39 hidden words instead of 42 | the printed list was longer than the number | hidden words are counted one by one, not by subtracting two totals |
-| One line of the dashboard worked on Python 3.13 and not on 3.11 | the style check, before it was committed | the tests run on both versions |
+<table>
+<tr><th width="180" align="left">Defect</th><th width="330" align="left">How it was found</th><th width="330" align="left">What changed</th></tr>
+<tr><td>The first version of the keyword experiment reported 39 hidden words instead of 42</td><td>the printed list was longer than the number</td><td>hidden words are counted one by one, not by subtracting two totals</td></tr>
+<tr><td>One line of the dashboard worked on Python 3.13 and not on 3.11</td><td>the style check, before it was committed</td><td>the tests run on both versions</td></tr>
+</table>
