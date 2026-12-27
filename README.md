@@ -30,7 +30,7 @@ These people have the problem, and this is how the digest could help them:
 
 <table>
 <tr><th width="280" align="left">Who</th><th width="560" align="left">What gets easier</th></tr>
-<tr><td>Somebody who works in tech</td><td>One short message with coffee, and not half an hour of scrolling.</td></tr>
+<tr><td>Somebody who works in tech</td><td>One short message with coffee, and no long scrolling.</td></tr>
 <tr><td>A small IT team</td><td>Everybody sees the same security news in the morning. A new weak spot is not found by luck.</td></tr>
 <tr><td>Somebody who learns</td><td>A few good stories a day about the topics they want to grow in.</td></tr>
 </table>
@@ -88,7 +88,7 @@ More pictures, also of what happens when something fails: [architecture](docs/AR
 
 ## 📊 Results
 
-I saved 499 real stories and asked: what happens if simply the most popular stories win?
+With 499 saved real stories, one question gets a clear answer: what happens if simply the most popular ones win?
 
 ![Nine places in the digest. If only points count, AI gets seven and infrastructure two. With three places per topic, AI, infrastructure and Python get three each](docs/diagrams/nine-places.svg)
 
