@@ -166,16 +166,20 @@ python -m pytest
 If something does not work: [troubleshooting](docs/TROUBLESHOOTING.md). How the token is protected:
 [security notes](SECURITY.md)
 
-## 👣 Rubaiya's Engineering Footprints
+## 🌱 What I learned, and my proof
 
-The path to this digest, with its wrong turns. The [whole page](docs/FOOTPRINTS.md) takes three minutes.
+This part has to come from me. It stays open until I have really done it:
 
-| | |
-|---|---|
-| 🌱 **Curiosity Before Code** | Is the best list simply the one with the most points? [No, then it is almost only AI.](docs/EXPERIMENTS.md#why-not-simply-send-the-stories-with-the-most-points) |
-| 🏛️ **The Failure Museum** | The zero that made no sense, and the morning without a run |
-| 🌩️ **What If It Breaks?** | One of 150 downloads fails, or GitHub forgets to start |
-| 💬 **Rubaiya Asked** | Four requests that changed the project |
+<table>
+<tr><th width="280" align="left">My part</th><th width="560" align="left">Status</th></tr>
+<tr><td>My Telegram bot and the first real message</td><td>open</td></tr>
+<tr><td>My own topics and words</td><td>open, the list in <code>config.toml</code> is a first suggestion</td></tr>
+<tr><td>My own runs and screenshots</td><td><a href="docs/MY_RUNS.md">eight small tasks are ready</a>, all open</td></tr>
+<tr><td>What I learned, in my own words</td><td>open</td></tr>
+</table>
+
+The path of the project, with its wrong turns, is already written down:
+[Rubaiya's Engineering Footprints](docs/FOOTPRINTS.md)
 
 ## 🏭 What it has to do with real work
 
