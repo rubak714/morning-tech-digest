@@ -1,8 +1,7 @@
-# ☕ Morning Tech Digest
+# Morning Tech Digest
 
-**What happened in tech while I was asleep?** This small Python program reads the top 150 stories on Hacker
-News, sorts them by my topics, and writes one short Telegram message. It is scheduled on GitHub for
-every morning, without a server and for 0 €.
+**Morning Tech Digest reads the top 150 stories on Hacker News, picks up to 15 for me, and writes them
+into one short Telegram message.**
 
 [![Tests](https://github.com/rubak714/morning-tech-digest/actions/workflows/tests.yml/badge.svg)](https://github.com/rubak714/morning-tech-digest/actions/workflows/tests.yml)
 [![Morning digest](https://github.com/rubak714/morning-tech-digest/actions/workflows/digest.yml/badge.svg)](https://github.com/rubak714/morning-tech-digest/actions/workflows/digest.yml)
@@ -18,20 +17,9 @@ every morning, without a server and for 0 €.
 *Real stories from 26 December 2026.*
 
 > [!IMPORTANT]
-> **Not proven yet:** the digest runs on GitHub as a preview, but no message has reached a real
-> Telegram chat so far. An AI assistant wrote most of this project, and I say
+> **Not finished yet:** GitHub already runs the digest by itself, but only as a preview. No message has reached a real
+> Telegram chat so far, because my bot is **still open**. An AI assistant wrote most of this project, and I say
 > [exactly which parts](docs/AI_ASSISTANCE.md).
-
-⏱️ **In a hurry?** Look at the [results](#-results), the [experiments](docs/EXPERIMENTS.md) and the
-[troubleshooting tree](docs/TROUBLESHOOTING.md).
-
-| 🔎 Understand | 🚀 Use | ✅ Check |
-|---|---|---|
-| [The problem](#-the-problem) | [Start it](#-start-it) | [Results](#-results) |
-| [How it works](#-how-it-works) | [Get it on Telegram](#-get-it-on-telegram) | [Tests](#-tests) |
-| [Decisions](#-decisions-and-their-price) | [Make it yours](#-make-it-yours) | [Security](#-security) |
-| [Engineering Footprints](#-rubaiyas-engineering-footprints) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [What went wrong](#-what-went-wrong-on-the-way) |
-| [Real work](#-what-it-has-to-do-with-real-work) | [My runs](docs/MY_RUNS.md) | [Limits](#-limits-and-next-steps) |
 
 ## 🧭 The problem
 
@@ -59,6 +47,43 @@ easy to miss:
 | Dashboard | shows what each topic found and what was left out |
 
 One morning step by step, and what happens when something fails: [architecture](docs/ARCHITECTURE.md)
+
+## 📊 Results
+
+Measured with 499 real stories saved on 26 December 2026:
+
+| Question | Result |
+|---|---|
+| Hits that were only part of another word, like "AI" in *repair* | 42 of 179, avoided by whole words |
+| Places for AI if only points count | 7 of 9 |
+| Places for AI with a limit per topic | 3 of 9 |
+| Download of 150 stories, one by one | 26.8 s |
+| Download of 150 stories, 20 at the same time | 1.3 s |
+
+One day is a small sample, so this shows a direction and no law. All tables, and what they led to:
+[experiments](docs/EXPERIMENTS.md)
+
+## 🐞 What went wrong on the way
+
+| Defect | How it was found | What changed |
+|---|---|---|
+| GitHub started the morning run seven hours late | the list of runs | one attempt every hour, only one sends |
+| `open source` did not find *Open-source* | a 0 in the keyword report | a space also matches a hyphen |
+| The same link was shown twice | reading 499 real stories | once is enough |
+| One failed download stopped everything | asking what happens if one of 150 fails | that story is skipped |
+| A misspelled setting ended in a Python error | misspelling one on purpose | the message names the setting |
+
+The full list: [defects](docs/DEFECTS.md)
+
+## 🧠 Decisions and their price
+
+| Decision | Why | The price |
+|---|---|---|
+| [No extra libraries](docs/DECISIONS.md#1-python-without-extra-libraries) | clone it and start | about 40 lines more code |
+| [GitHub Actions](docs/DECISIONS.md#2-github-actions-instead-of-a-server) | no server to look after | no guaranteed time |
+| [Places for each topic](docs/DECISIONS.md#3-a-fixed-number-of-places-for-each-topic) | AI cannot fill everything | some popular stories stay out |
+| [Better no message than two](docs/DECISIONS.md#4-better-no-message-than-two) | a lost answer proves nothing | a rare red run |
+| [Memory on its own branch](docs/DECISIONS.md#5-the-memory-lives-on-its-own-branch) | `main` shows only real work | one more script |
 
 ## 🚀 Start it
 
@@ -108,21 +133,6 @@ python digest.py --keywords
 
 </details>
 
-## 📊 Results
-
-Measured with 499 real stories saved on 26 December 2026:
-
-| Question | Result |
-|---|---|
-| Hits that were only part of another word, like "AI" in *repair* | 42 of 179, avoided by whole words |
-| Places for AI if only points count | 7 of 9 |
-| Places for AI with a limit per topic | 3 of 9 |
-| Download of 150 stories, one by one | 26.8 s |
-| Download of 150 stories, 20 at the same time | 1.3 s |
-
-One day is a small sample, so this shows a direction and no law. All tables, and what they led to:
-[experiments](docs/EXPERIMENTS.md)
-
 ## 🧪 Tests
 
 ```bash
@@ -145,33 +155,6 @@ The path to this digest, with its wrong turns. The [whole page](docs/FOOTPRINTS.
 | 🌩️ **What If It Breaks?** | One of 150 downloads fails, or GitHub forgets to start |
 | 💬 **Rubaiya Asked** | Four requests that changed the project |
 
-## 🧠 Decisions and their price
-
-| Decision | Why | The price |
-|---|---|---|
-| [No extra libraries](docs/DECISIONS.md#1-python-without-extra-libraries) | clone it and start | about 40 lines more code |
-| [GitHub Actions](docs/DECISIONS.md#2-github-actions-instead-of-a-server) | no server to look after | no guaranteed time |
-| [Places for each topic](docs/DECISIONS.md#3-a-fixed-number-of-places-for-each-topic) | AI cannot fill everything | some popular stories stay out |
-| [Better no message than two](docs/DECISIONS.md#4-better-no-message-than-two) | a lost answer proves nothing | a rare red run |
-| [Memory on its own branch](docs/DECISIONS.md#5-the-memory-lives-on-its-own-branch) | `main` shows only real work | one more script |
-
-## 🐞 What went wrong on the way
-
-| Defect | How it was found | What changed |
-|---|---|---|
-| GitHub started the morning run seven hours late | the list of runs | one attempt every hour, only one sends |
-| `open source` did not find *Open-source* | a 0 in the keyword report | a space also matches a hyphen |
-| The same link was shown twice | reading 499 real stories | once is enough |
-| One failed download stopped everything | asking what happens if one of 150 fails | that story is skipped |
-| A misspelled setting ended in a Python error | misspelling one on purpose | the message names the setting |
-
-The full list: [defects](docs/DEFECTS.md)
-
-## 🔒 Security
-
-The bot token exists only as a GitHub secret. It never appears in an error message, and a test fails if a token is
-ever committed. More, and what to do if it leaks: [security notes](SECURITY.md)
-
 ## 🏭 What it has to do with real work
 
 | In this project | In a company |
@@ -181,6 +164,11 @@ ever committed. More, and what to do if it leaks: [security notes](SECURITY.md)
 | Secrets outside the code | password and key management |
 | A red run, a clear message, a troubleshooting tree | operations and support |
 | Settings that rest on a measurement | capacity and quality decisions |
+
+## 🔒 Security
+
+The bot token exists only as a GitHub secret. It never appears in an error message, and a test fails if a token is
+ever committed. More, and what to do if it leaks: [security notes](SECURITY.md)
 
 ## 🚧 Limits and next steps
 
