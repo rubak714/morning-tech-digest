@@ -18,7 +18,8 @@ def anchors(page):
 @pytest.mark.parametrize("page", PAGES, ids=lambda page: page.name)
 def test_links_lead_somewhere(page):
     text = re.sub(r"```.*?```", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
-    for link in re.findall(r"\]\(([^)]+)\)", text):
+    for link in re.findall(r"\]\(([^)]+)\)|href=\"([^\"]+)\"", text):
+        link = link[0] or link[1]
         if link.startswith("http"):
             continue
         path, _, anchor = link.partition("#")

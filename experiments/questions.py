@@ -18,8 +18,14 @@ WORDS = [word for words in CONFIG["topics"].values() for word in words]
 
 
 def table(header, rows):
-    lines = [header, ["---"] * len(header), *rows]
-    return "\n".join("| " + " | ".join(str(cell) for cell in line) + " |" for line in lines)
+    """Write an HTML table that is always 840 pixels wide, like all tables of this project."""
+    first = 840 - (840 // len(header)) * (len(header) - 1)
+    widths = [first] + [840 // len(header)] * (len(header) - 1)
+    head = "".join(
+        f'<th width="{w}" align="left">{text}</th>' for w, text in zip(widths, header, strict=True)
+    )
+    body = ["".join(f"<td>{cell}</td>" for cell in row) for row in rows]
+    return "\n".join(["<table>", *(f"<tr>{row}</tr>" for row in [head, *body]), "</table>"])
 
 
 def whole_words():
@@ -50,9 +56,9 @@ def depth():
     for scan in (30, 60, 100, 150, 300, 500):
         counts = count_matches(STORIES[:scan])
         sent = sum(min(n, CONFIG["max_per_topic"]) for n in counts.values())
-        label = f"**{scan}** (used)" if scan == CONFIG["scan"] else scan
+        label = f"<b>{scan}</b> (used)" if scan == CONFIG["scan"] else scan
         rows.append([label, *counts.values(), sent])
-    return table(["Stories read", *CONFIG["topics"], "Topic stories in the digest"], rows)
+    return table(["Stories read", *CONFIG["topics"], "In the digest"], rows)
 
 
 def crowding():
