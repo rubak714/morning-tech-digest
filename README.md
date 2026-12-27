@@ -6,13 +6,12 @@ every morning, without a server and for 0 €.
 
 [![Tests](https://github.com/rubak714/morning-tech-digest/actions/workflows/tests.yml/badge.svg)](https://github.com/rubak714/morning-tech-digest/actions/workflows/tests.yml)
 [![Morning digest](https://github.com/rubak714/morning-tech-digest/actions/workflows/digest.yml/badge.svg)](https://github.com/rubak714/morning-tech-digest/actions/workflows/digest.yml)
-![Python 3.11 to 3.13](https://img.shields.io/badge/python-3.11%20to%203.13-3776AB?logo=python&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/runs%20on-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
-![Telegram Bot API](https://img.shields.io/badge/telegram-bot%20API-26A5E4?logo=telegram&logoColor=white)
-![Hacker News API](https://img.shields.io/badge/hacker%20news-API-F0652F?logo=ycombinator&logoColor=white)
-![No extra libraries](https://img.shields.io/badge/extra%20libraries-0-6D28D9)
-![More than 60 tests pass](https://img.shields.io/badge/tests-60%2B%20passing-0aac23)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
+![Python 3.11 to 3.13](docs/badges/python.svg)
+![Runs on: GitHub Actions](docs/badges/actions.svg)
+![Message: Telegram bot](docs/badges/telegram.svg)
+![News: Hacker News](docs/badges/hackernews.svg)
+![Extra libraries: 0](docs/badges/libraries.svg)
+[![License: MIT](docs/badges/license.svg)](LICENSE)
 
 ![Dashboard with real stories from 26 December 2026: 41 of 150 stories are on my topics, and nine of them are in the digest](docs/screenshots/dashboard.png)
 
