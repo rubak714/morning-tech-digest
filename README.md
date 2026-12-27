@@ -199,12 +199,14 @@ The full list: [limits](docs/LIMITATIONS.md)
 
 </details>
 
-## 🙋 Who made this
+## 🙋 Who did what
 
-I am Rubaiya, a Master's graduate in IT, based in Germany, and I am into machine learning and IT
-infrastructure. I picked this project from a list of weekend projects, asked for much more than the basic
-version, and set the rules for it. Claude, an AI assistant, designed and wrote the code, the tests and the
-first version of the documents. Who did what: [AI assistance](docs/AI_ASSISTANCE.md). What I have run
-myself: [my runs](docs/MY_RUNS.md).
+I am Rubaiya, a Master's graduate in IT, based in Germany, with a passion for machine learning. I own this repository.
 
-[MIT License](LICENSE)
+<table>
+<tr><th width="280" align="left">Who</th><th width="560" align="left">What</th></tr>
+<tr><td>Rubaiya</td><td>Chose the project and the rules, and asked for more than the basic version. Does the open parts above.</td></tr>
+<tr><td>Claude, an AI assistant</td><td>Designed and wrote the code, the tests and the first version of the documents.</td></tr>
+</table>
+
+Thank you, Claude. The full list, with what I have reviewed so far: [AI assistance](docs/AI_ASSISTANCE.md)
