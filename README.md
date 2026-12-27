@@ -38,6 +38,25 @@ These people have the problem, and this is how the digest could help them:
 **The business value:** less time spent searching, and less risk of missing something important. The same idea works
 for other lists, such as public tenders, new laws or prices of a competitor. I have not measured this in a real company.
 
+## 🧒 How I would explain it to a 10-year-old
+
+Imagine a very big box of 150 letters. It arrives every morning. You only like letters about **robots**,
+**computers** and **snakes**.
+
+You don't want to open all of them. So you have a helper. The helper looks at every letter and only reads the
+big words on the front.
+
+Is there a word you like? Then the letter goes on your pile. If not, it stays in the box.
+
+The helper has three rules:
+
+1. **Be fair.** Only three letters about robots. The others need some space too.
+2. **Don't repeat.** If you got a letter yesterday, you don't get it again today.
+3. **Don't be loud.** You get one small pile in the morning, and then it is quiet.
+
+And the snakes? That is a joke. **Python** is a snake, and it is also the name of the language I use to talk to
+the computer.
+
 ## 🧩 How it works
 
 ![Block diagram: GitHub Actions starts digest.py, which reads Hacker News, sorts the stories, writes to Telegram, keeps its memory on a branch and draws a dashboard](docs/diagrams/how-it-works.svg)
