@@ -88,30 +88,23 @@ More pictures, also of what happens when something fails: [architecture](docs/AR
 
 ## 📊 Results
 
-Measured with 499 real stories saved on 26 December 2026:
+I saved 499 real stories and asked: what happens if simply the most popular stories win?
 
-| Question | Result |
-|---|---|
-| Hits that were only part of another word, like "AI" in *repair* | 42 of 179, avoided by whole words |
-| Places for AI if only points count | 7 of 9 |
-| Places for AI with a limit per topic | 3 of 9 |
-| Download of 150 stories, one by one | 26.8 s |
-| Download of 150 stories, 20 at the same time | 1.3 s |
+![Nine places in the digest. If only points count, AI gets seven and infrastructure two. With three places per topic, AI, infrastructure and Python get three each](docs/diagrams/nine-places.svg)
 
-One day is a small sample, so this shows a direction and no law. All tables, and what they led to:
-[experiments](docs/EXPERIMENTS.md)
+AI is so popular that it pushes everything else out. So every topic has its own three places.
 
-## 🐞 What went wrong on the way
+The other questions, and their answers:
 
-| Defect | How it was found | What changed |
-|---|---|---|
-| GitHub started the morning run seven hours late | the list of runs | one attempt every hour, only one sends |
-| `open source` did not find *Open-source* | a 0 in the keyword report | a space also matches a hyphen |
-| The same link was shown twice | reading 499 real stories | once is enough |
-| One failed download stopped everything | asking what happens if one of 150 fails | that story is skipped |
-| A misspelled setting ended in a Python error | misspelling one on purpose | the message names the setting |
+<table>
+<tr><th width="280" align="left">Question</th><th width="560" align="left">Answer</th></tr>
+<tr><td>Why look for whole words?</td><td>Because "AI" is also hidden in <i>repair</i>. <a href="docs/EXPERIMENTS.md#does-it-matter-if-a-keyword-sits-inside-another-word">42 of 179 hits</a> were only a piece of another word.</td></tr>
+<tr><td>Is it fast?</td><td><a href="docs/EXPERIMENTS.md#how-many-stories-should-it-download-at-the-same-time">1.3 seconds</a> for 150 stories. One after the other takes 26.8 seconds.</td></tr>
+<tr><td>Is it on time?</td><td>No. GitHub started it <a href="docs/EXPERIMENTS.md#how-late-does-github-start-a-planned-run">seven hours late</a>. Now it tries every hour. I still have to see how well this works.</td></tr>
+</table>
 
-The full list: [defects](docs/DEFECTS.md)
+**Be careful with these numbers.** They come from one single day. All tables: [experiments](docs/EXPERIMENTS.md).
+What broke on the way: [defects](docs/DEFECTS.md)
 
 ## 🧠 Decisions and their price
 
