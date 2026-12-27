@@ -43,7 +43,7 @@ stories are rare, and most days there will be none.
 
 <!-- crowding:start -->
 <table>
-<tr><th width="280" align="left">Topic</th><th width="280" align="left">Best 9 by points</th><th width="280" align="left">At most 3 per topic</th></tr>
+<tr><th width="280" align="left">Topic</th><th width="280" align="left">Only points count</th><th width="280" align="left">At most 3 per topic</th></tr>
 <tr><td>🤖 AI</td><td>7</td><td>3</td></tr>
 <tr><td>🖥️ Infrastructure and security</td><td>2</td><td>3</td></tr>
 <tr><td>🐍 Python and data</td><td>0</td><td>3</td></tr>
