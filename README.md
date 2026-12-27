@@ -181,50 +181,21 @@ This part has to come from me. It stays open until I have really done it:
 The path of the project, with its wrong turns, is already written down:
 [Rubaiya's Engineering Footprints](docs/FOOTPRINTS.md)
 
-## 🏭 What it has to do with real work
+## 🚧 What is left
 
-| In this project | In a company |
-|---|---|
-| A planned job with a second attempt that cannot run twice | nightly jobs, backups, reports |
-| Retries that respect a busy service | working with any API |
-| Secrets outside the code | password and key management |
-| A red run, a clear message, a troubleshooting tree | operations and support |
-| Settings that rest on a measurement | capacity and quality decisions |
+- **My parts** in the table above. They come first.
+- **Time:** GitHub promises no exact time. The hourly tries have to be watched for some days.
+- **Only titles:** a good story with a strange title is missed.
+- **Only one day measured:** more saved days would make the results stronger.
 
-## 🔒 Security
-
-The bot token exists only as a GitHub secret. It never appears in an error message, and a test fails if a token is
-ever committed. More, and what to do if it leaks: [security notes](SECURITY.md)
-
-## 🚧 Limits and next steps
-
-GitHub can start a run late, only titles are searched, and one day of stories is a small sample. The
-[full list](docs/LIMITATIONS.md) is honest about the rest. Next come the first real message, the first
-planned run and topics chosen by me. I write them down in [my runs](docs/MY_RUNS.md).
-
-<details>
-<summary>📁 Folders in this repository</summary>
-
-```
-digest.py       reads, sorts, writes and sends
-dashboard.py    draws the numbers of the day
-config.toml     topics, keywords and limits
-data/           499 real stories for tests and experiments
-experiments/    questions that were tested, with their results
-scripts/        saves the memory on its own branch
-tests/          automatic tests
-docs/           architecture, decisions, defects, results, screenshots
-```
-
-</details>
+The full list: [limits](docs/LIMITATIONS.md)
 
 <details>
 <summary>📖 Sources</summary>
 
-- [Hacker News API](https://github.com/HackerNews/API)
-- [Telegram bot tutorial](https://core.telegram.org/bots/tutorial)
+- [Hacker News API](https://github.com/HackerNews/API) and [Telegram bot tutorial](https://core.telegram.org/bots/tutorial)
 - [GitHub: events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
-- [Guidelines in CLAUDE.md](https://github.com/multica-ai/andrej-karpathy-skills)
+- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), the coding rules in [CLAUDE.md](CLAUDE.md), MIT licensed
 
 </details>
 
