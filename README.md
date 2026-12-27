@@ -21,18 +21,22 @@ into one short Telegram message.**
 > Telegram chat so far, because my bot is **still open**. An AI assistant wrote most of this project, and I say
 > [exactly which parts](docs/AI_ASSISTANCE.md).
 
-## 🧭 The problem
+## 🌍 The real problem, and who it helps
 
-Hacker News has 500 top stories at any time. Most of them are not for me, and the interesting ones are
-easy to miss:
+There is too much news. Hacker News alone has 500 top stories at any time. If I read everything, the morning is
+gone. If I read nothing, I miss the one story that matters, for example a security problem in a tool I use.
 
-- **Too much:** on the day I use as a sample, 41 of the top 150 stories were on my topics.
-- **Too loud:** AI had so many popular stories that it pushed everything else away.
-- **Too often the same:** a popular story stays on top for days.
+These people have the problem, and this is how the digest could help them:
 
-**Goals:** one message in the morning, a few stories for every topic, nothing twice, and no server.
+<table>
+<tr><th width="280" align="left">Who</th><th width="560" align="left">What gets easier</th></tr>
+<tr><td>Somebody who works in tech</td><td>One short message with coffee, and not half an hour of scrolling.</td></tr>
+<tr><td>A small IT team</td><td>Everybody sees the same security news in the morning. A new weak spot is not found by luck.</td></tr>
+<tr><td>Somebody who learns</td><td>A few good stories a day about the topics they want to grow in.</td></tr>
+</table>
 
-**Not a goal:** reading or summarising the articles, or sending news all day.
+**The business value:** less time spent searching, and less risk of missing something important. The same idea works
+for other lists, such as public tenders, new laws or prices of a competitor. I have not measured this in a real company.
 
 ## 🧩 How it works
 
