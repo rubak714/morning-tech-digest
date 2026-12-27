@@ -291,14 +291,15 @@ def test_telegram_errors_say_what_to_do(network, code, answer, hint):
         digest.send("t", "1", "hi")
 
 
-def test_once_a_day_sends_only_the_first_time(monkeypatch, tmp_path, secrets, capsys):
-    sent = []
-    monkeypatch.setattr(digest, "fetch_stories", lambda n: [story(len(sent) + 1)])
-    monkeypatch.setattr(digest, "send", lambda token, chat, text: sent.append(text))
-    for _ in range(2):
-        digest.run(False, CONFIG, tmp_path / "seen.json", once_a_day=True)
-    assert len(sent) == 1
-    assert "already sent" in capsys.readouterr().out
+@pytest.mark.parametrize("hour, seen, due", [
+    (5, {}, False),  # too early
+    (6, {}, True),
+    (14, {}, True),  # late is better than never
+    (8, {"1": "2026-01-04"}, True),  # yesterday does not count
+    (8, {"1": "2026-01-05"}, False),  # already sent today
+])
+def test_scheduled_run_sends_once_and_not_at_night(hour, seen, due):
+    assert digest.is_due(digest.datetime(2026, 1, 5, hour), seen, earliest_hour=6) is due
 
 
 def test_digest_is_shown_on_the_actions_page(monkeypatch, tmp_path):

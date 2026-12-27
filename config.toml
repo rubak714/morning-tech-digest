@@ -6,6 +6,7 @@ top_picks = 3          # highest-placed other stories to add; 0 sends only your 
 scan = 150             # how many of the top stories to search for matches (up to 500)
 remember_days = 30     # do not send the same story again within this many days
 timezone = "Europe/Berlin"  # used for the date in the heading
+earliest_hour = 6      # a scheduled run sends nothing before this hour
 
 # Stories with one of these words in the title are never sent.
 mute = []

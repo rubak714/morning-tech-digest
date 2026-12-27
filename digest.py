@@ -26,6 +26,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).parent
+STATE = ROOT / "state" / "seen.json"
 HN_API = "https://hacker-news.firebaseio.com/v0"
 HN_ITEM = "https://news.ycombinator.com/item?id={}"
 TELEGRAM_API = "https://api.telegram.org/bot{}/{}"
@@ -39,6 +40,7 @@ HINTS = {  # what to do about the usual Telegram answers
 MAX_STORIES = 20  # keeps the message under the Telegram limit of 4096 characters
 SETTINGS = {
     "topics", "mute", "max_per_topic", "top_picks", "scan", "remember_days", "timezone",
+    "earliest_hour",
 }  # fmt: skip
 
 
@@ -277,11 +279,11 @@ def load_config(path):
     return config
 
 
-def current_date(timezone):
+def current_time(timezone):
     try:
-        return datetime.now(ZoneInfo(timezone)).date()
+        return datetime.now(ZoneInfo(timezone))
     except ZoneInfoNotFoundError:  # Windows has no time zone database by default
-        return date.today()
+        return datetime.now()
 
 
 def load_sample():
@@ -315,7 +317,12 @@ def print_keywords(stories, config):
             print(f"{count:4}  {word}")
 
 
-def run(dry_run, config, state_path, once_a_day=False):
+def is_due(now, seen, earliest_hour):
+    """Say whether a scheduled run should send: not at night, and not twice on one day."""
+    return now.hour >= earliest_hour and now.date().isoformat() not in seen.values()
+
+
+def run(dry_run, config, state_path):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not dry_run and not (token and chat_id):
@@ -324,11 +331,8 @@ def run(dry_run, config, state_path, once_a_day=False):
             "See the README, or use --dry-run."
         )
 
-    today = current_date(config["timezone"])
+    today = current_time(config["timezone"]).date()
     seen = load_seen(state_path, today, config["remember_days"])
-    if once_a_day and today.isoformat() in seen.values():
-        print("Today's digest was already sent.")
-        return
     front_page = fetch_stories(config["scan"])
     by_topic, picks = pick(front_page, config, seen)
     message = build_message(by_topic, picks, today)
@@ -351,7 +355,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="print the digest, send nothing")
     parser.add_argument("--chat-id", action="store_true", help="find the chat ID for your bot")
     parser.add_argument("--keywords", action="store_true", help="count how often each one hits")
-    parser.add_argument("--once-a-day", action="store_true", help="do nothing if sent today")
+    parser.add_argument("--due", action="store_true", help="say if it is time to send today")
     parser.add_argument("--sample", action="store_true", help="preview saved stories, offline")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")  # titles can break older Windows consoles
@@ -365,8 +369,12 @@ def main():
             print_keywords(stories[: config["scan"]], config)
         elif args.sample:
             preview_sample(config)
+        elif args.due:
+            now = current_time(config["timezone"])
+            seen = load_seen(STATE, now.date(), config["remember_days"])
+            print("due=" + str(is_due(now, seen, config["earliest_hour"])).lower())
         else:
-            run(args.dry_run, config, ROOT / "state" / "seen.json", args.once_a_day)
+            run(args.dry_run, config, STATE)
     except DigestError as error:
         sys.exit(f"Error: {error}")
 

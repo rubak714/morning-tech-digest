@@ -2,11 +2,9 @@ name: Morning digest
 
 on:
   schedule:
-    # Berlin time, summer and winter. Runs on the hour are delayed more often.
-    - cron: "17 7 * * *"
-      timezone: "Europe/Berlin"
-    # GitHub may drop a scheduled run, so this one sends only if the first did not.
-    - cron: "47 8 * * *"
+    # GitHub started the runs of 27 December 2026 seven hours late. So there is one attempt
+    # every hour, and the first one that arrives after 6 in the morning sends the digest.
+    - cron: "17 0-10 * * *"
       timezone: "Europe/Berlin"
   workflow_dispatch:
     inputs:
@@ -36,23 +34,32 @@ jobs:
       - name: Remember earlier digests
         run: scripts/state.sh restore
 
+      - name: Is it time?
+        id: time
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            python digest.py --due | tee -a "$GITHUB_OUTPUT"
+          else
+            echo "due=true" >> "$GITHUB_OUTPUT" # started by hand
+          fi
+
       - name: Preview
-        if: inputs.dry_run || env.HAS_BOT != 'true'
+        if: steps.time.outputs.due == 'true' && (inputs.dry_run || env.HAS_BOT != 'true')
         run: python digest.py --dry-run
 
       - name: Explain why nothing was sent
-        if: ${{ !inputs.dry_run && env.HAS_BOT != 'true' }}
+        if: steps.time.outputs.due == 'true' && !inputs.dry_run && env.HAS_BOT != 'true'
         run: echo "::warning::No bot yet, so this was only a preview. See Get it on Telegram in the README."
 
       - name: Send
-        if: ${{ !inputs.dry_run && env.HAS_BOT == 'true' }}
+        if: steps.time.outputs.due == 'true' && !inputs.dry_run && env.HAS_BOT == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python digest.py ${{ github.event_name == 'schedule' && '--once-a-day' || '' }}
+        run: python digest.py
 
       - name: Remember sent stories
-        if: ${{ !inputs.dry_run && env.HAS_BOT == 'true' }}
+        if: steps.time.outputs.due == 'true' && !inputs.dry_run && env.HAS_BOT == 'true'
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
@@ -61,8 +68,11 @@ jobs:
         run: scripts/state.sh save
 
       - name: Draw the dashboard
+        if: steps.time.outputs.due == 'true'
         run: python dashboard.py
       - uses: actions/upload-artifact@v7
+        if: steps.time.outputs.due == 'true'
         with:
           name: dashboard
           path: dashboard.html
+          retention-days: 14

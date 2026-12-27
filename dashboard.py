@@ -218,7 +218,7 @@ def main():
         today, stories = digest.load_sample()
         front_page = stories[: config["scan"]]
     else:
-        today = digest.current_date(config["timezone"])
+        today = digest.current_time(config["timezone"]).date()
         front_page = digest.fetch_stories(config["scan"])
     OUTPUT.write_text(build_page(front_page, config, today), encoding="utf-8")
     print(f"Open {OUTPUT}")
