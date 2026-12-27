@@ -27,3 +27,15 @@ def test_links_lead_somewhere(page):
         assert target.exists(), f"{link} is missing"
         if anchor:
             assert anchor in anchors(target), f"{link} jumps nowhere"
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda page: page.name)
+def test_tables_all_have_the_same_width(page):
+    text = page.read_text(encoding="utf-8")
+    assert not re.search(r"^\|", text, flags=re.MULTILINE), "use an HTML table with fixed widths"
+    for header in re.findall(r"<table>\s*<tr>(.*?)</tr>", text, flags=re.DOTALL):
+        assert sum(map(int, re.findall(r'<th width="(\d+)"', header))) == 840
+
+
+def test_badges_do_not_depend_on_another_website():
+    assert "shields.io" not in (digest.ROOT / "README.md").read_text(encoding="utf-8")
