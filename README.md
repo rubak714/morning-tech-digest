@@ -57,6 +57,18 @@ The helper has three rules:
 And the snakes? That is a joke. **Python** is a snake, and it is also the name of the language I use to talk to
 the computer.
 
+## 🎨 What it does
+
+This is a real digest, printed as a preview. On the phone, every title will be a link:
+
+<table>
+<tr><th width="420" align="left">The digest</th><th width="420" align="left">Which words found something</th></tr>
+<tr><td valign="top"><img src="docs/screenshots/digest.png" alt="Digest with stories about AI, infrastructure and security, Python and data, and the front page" width="410"><br><b>One message.</b> Three stories for every topic at most.</td><td valign="top"><img src="docs/screenshots/keywords.png" alt="Keyword report: AI found 11 stories, LLM and Claude five each, Linux three, and many keywords none" width="410"><br><b>Keyword report.</b> A 0 means that the word found nothing that day.</td></tr>
+</table>
+
+Every run also draws the [dashboard](docs/screenshots/dashboard.png) at the top of this page. There is a
+[dark version](docs/screenshots/dashboard-dark.png) too.
+
 ## 🧩 How it works
 
 ![Block diagram: GitHub Actions starts digest.py, which reads Hacker News, sorts the stories, writes to Telegram, keeps its memory on a branch and draws a dashboard](docs/diagrams/how-it-works.svg)
