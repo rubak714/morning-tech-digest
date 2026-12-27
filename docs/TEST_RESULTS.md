@@ -14,16 +14,17 @@ Windows, with Python 3.11 and 3.13.
 | Dashboard | the numbers, one dot per story, harmful titles, a day without matches |
 | Repository | no bot token in any file, every link and jump mark in the documents, tables match the code |
 
-## Tried by hand on 26 December 2026
+## Tried on GitHub and against the real Telegram
 
 | What | Result |
 |---|---|
 | Preview with live stories, on GitHub | [worked](https://github.com/rubak714/morning-tech-digest/actions/runs/51940670803) |
 | Dashboard attached to that run | worked |
+| Runs started by the schedule | [worked](https://github.com/rubak714/morning-tech-digest/actions/runs/52113811495), as a preview and seven hours late |
 | Wrong token against the real Telegram | refused, with the right advice |
 
 ## Not tested yet
 
 - a message in a real Telegram chat
-- a run started by the schedule
+- the new plan with one attempt every hour
 - saving the memory on GitHub, because that happens only after a real send

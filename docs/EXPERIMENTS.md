@@ -66,3 +66,16 @@ one cloud computer. One by one was measured once, the others are the median of t
 
 I stay at 20. Saving another half second once a day is no reason to send a free service twice as many
 requests at once.
+
+## How late does GitHub start a planned run?
+
+The list of runs on GitHub shows when each one really began. All times are Berlin time on 27 December 2026.
+
+| Planned | Started | Late by |
+|---|---|---|
+| 07:17 | 14:13 | 6 hours 56 minutes |
+| 08:47 | 15:48 | 7 hours 1 minute |
+
+A morning message in the afternoon is useless. Now there is one attempt every hour from 00:17 to 10:17. The
+first one that really starts after 6:00 sends the digest, and all others stop. With a delay of seven hours,
+the message would come at about 07:17. Two runs on one day prove little, so this has to be watched.

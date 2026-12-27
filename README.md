@@ -19,8 +19,8 @@ every morning, without a server and for 0 €.
 *Real stories from 26 December 2026.*
 
 > [!IMPORTANT]
-> **Not proven yet:** the digest runs on GitHub as a preview, started by hand. No message has reached a real
-> Telegram chat so far, and the schedule has not started a run yet. An AI assistant wrote most of this project, and I say
+> **Not proven yet:** the digest runs on GitHub as a preview, but no message has reached a real
+> Telegram chat so far. An AI assistant wrote most of this project, and I say
 > [exactly which parts](docs/AI_ASSISTANCE.md).
 
 ⏱️ **In a hurry?** Look at the [results](#-results), the [experiments](docs/EXPERIMENTS.md) and the
@@ -160,7 +160,7 @@ The path to this digest, with its wrong turns. The [whole page](docs/FOOTPRINTS.
 
 | Defect | How it was found | What changed |
 |---|---|---|
-| The first planned morning run never appeared | looking at the list of runs | a second attempt at 08:47 |
+| GitHub started the morning run seven hours late | the list of runs | one attempt every hour, only one sends |
 | `open source` did not find *Open-source* | a 0 in the keyword report | a space also matches a hyphen |
 | The same link was shown twice | reading 499 real stories | once is enough |
 | One failed download stopped everything | asking what happens if one of 150 fails | that story is skipped |

@@ -16,7 +16,7 @@ Real defects of this project. Before each one was found, everything looked fine.
 
 | Defect | How it was found | What changed |
 |---|---|---|
-| The first planned morning run, on 26 December 2026, never appeared | looking at the list of runs | a second attempt at 08:47 that cannot send twice |
+| The morning runs came in the afternoon | the list of runs, [seven hours late](EXPERIMENTS.md#how-late-does-github-start-a-planned-run) | one attempt every hour, and only the first one after 6:00 sends |
 | One story that failed to load stopped the whole digest | asking what happens if one of 150 downloads fails | that story is skipped, and the log says so |
 | A damaged memory file stopped every later run | cutting the file in half on purpose | it starts again with an empty memory |
 | A misspelled setting ended in a Python error message | misspelling one on purpose | the message names the setting |

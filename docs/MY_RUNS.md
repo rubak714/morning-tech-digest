@@ -9,7 +9,7 @@ computer or phone. No AI assistant may fill in an entry.
 | Opened my own dashboard | `python dashboard.py` | not done yet | | |
 | Ran the tests | `python -m pytest` | not done yet | | |
 | Got the first message on my phone | [five steps](../README.md#-get-it-on-telegram) | not done yet | | |
-| Got a message that the schedule sent | wait for the next morning | not done yet | | |
+| Got a message that GitHub sent by itself | wait for the next morning | not done yet | | |
 | Chose my own topics | `config.toml`, then `python digest.py --keywords` | not done yet | | |
 | Broke a setting and repaired it | misspell `scan` in `config.toml` | not done yet | | |
 | Explained the [six questions](ARCHITECTURE.md) without looking | to a friend | not done yet | | |

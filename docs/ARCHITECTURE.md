@@ -45,12 +45,11 @@ the same stories.
 
 ```mermaid
 flowchart TD
-  S[07:17 run] --> Q{Did GitHub start it?}
-  Q -- no --> R[08:47 run]
-  Q -- yes --> B{Is a bot set up?}
-  R --> Z{Already sent today?}
-  Z -- yes --> OK2[stop, nothing to do]
-  Z -- no --> B
+  S[one run every hour] --> Q{Is it 6:00 or later?}
+  Q -- no --> OK2[stop, nothing to do]
+  Q -- yes --> Z{Already sent today?}
+  Z -- yes --> OK2
+  Z -- no --> B{Is a bot set up?}
   B -- no --> P[preview and a warning]
   B -- yes --> H{Does Hacker News answer?}
   H -- one story fails --> K[skip that story] --> T
@@ -66,10 +65,10 @@ flowchart TD
   class Q,Z,B,H,T ask
   class F bad
   class OK,OK2 good
-  class P,K,W,R,S calm
+  class P,K,W,S calm
 ```
 
-A red run at 07:17 is not the end: the run at 08:47 tries again.
+A red run is not the end: one hour later the next one tries again.
 
 ## The memory
 
