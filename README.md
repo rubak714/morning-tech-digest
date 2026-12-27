@@ -106,15 +106,20 @@ The other questions, and their answers:
 **Be careful with these numbers.** They come from one single day. All tables: [experiments](docs/EXPERIMENTS.md).
 What broke on the way: [defects](docs/DEFECTS.md)
 
-## 🧠 Decisions and their price
+## 🧰 Tools I used, and why
 
-| Decision | Why | The price |
-|---|---|---|
-| [No extra libraries](docs/DECISIONS.md#1-python-without-extra-libraries) | clone it and start | about 40 lines more code |
-| [GitHub Actions](docs/DECISIONS.md#2-github-actions-instead-of-a-server) | no server to look after | no guaranteed time |
-| [Places for each topic](docs/DECISIONS.md#3-a-fixed-number-of-places-for-each-topic) | AI cannot fill everything | some popular stories stay out |
-| [Better no message than two](docs/DECISIONS.md#4-better-no-message-than-two) | a lost answer proves nothing | a rare red run |
-| [Memory on its own branch](docs/DECISIONS.md#5-the-memory-lives-on-its-own-branch) | `main` shows only real work | one more script |
+Each tool has one clear job:
+
+<table>
+<tr><th width="280" align="left">Tool</th><th width="560" align="left">Why this one</th></tr>
+<tr><td>Python</td><td>It is easy to read, and everything needed is already inside. There are no extra libraries to install.</td></tr>
+<tr><td>Hacker News API</td><td>It is free, and it needs no account.</td></tr>
+<tr><td>Telegram bot</td><td>The message comes to the phone, and nobody has to open a website.</td></tr>
+<tr><td>GitHub Actions</td><td>It starts the program and tests every change. I need no server, and it costs nothing here.</td></tr>
+<tr><td>pytest and Ruff</td><td>More than 60 tests find mistakes before I do, and Ruff keeps the code tidy.</td></tr>
+</table>
+
+Why it is built this way, and what each choice costs: [decisions](docs/DECISIONS.md)
 
 ## 🚀 Start it
 
