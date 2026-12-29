@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 state/
 dashboard.html
+MY_GUIDE.md
