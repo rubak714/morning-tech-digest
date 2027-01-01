@@ -13,7 +13,7 @@ Every decision costs something. This page says what.
 - **Instead of:** a small rented server or my own computer with a timer.
 - **Why:** it costs nothing for a public repository, and there is no machine to look after.
 - **The price:** GitHub promises no exact time. On 27 December 2026 the run planned for 07:17 started at
-  14:13. Since then there is [one attempt every hour](EXPERIMENTS.md#how-late-does-github-start-a-planned-run).
+  14:13. Now the digest is [written at night, without a sound](EXPERIMENTS.md#how-late-does-github-start-a-planned-run).
 
 ## 3. A fixed number of places for each topic
 
@@ -25,7 +25,7 @@ Every decision costs something. This page says what.
 
 - **Instead of:** sending again whenever the answer is missing.
 - **Why:** when the connection drops after sending, nobody knows whether the message arrived.
-- **The price:** in that rare case the run turns red, and the attempt one hour later may send a second copy.
+- **The price:** in that rare case the run turns red, and the next start may send a second copy.
 
 ## 5. The memory lives on its own branch
 

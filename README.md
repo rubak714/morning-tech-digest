@@ -77,7 +77,7 @@ The same way in words, step by step:
 
 <table>
 <tr><th width="280" align="left">Step</th><th width="560" align="left">What happens</th></tr>
-<tr><td>1. Start</td><td>GitHub starts the program. There is one try every hour, and only the first one after 6:00 does the work.</td></tr>
+<tr><td>1. Start</td><td>GitHub starts the program. The first start after 3:00 at night does the work, and the message makes no sound.</td></tr>
 <tr><td>2. Read</td><td>It loads 150 stories, 20 at the same time. This takes about one second.</td></tr>
 <tr><td>3. Clean</td><td>Job ads, deleted stories, double links and stories I already got are removed.</td></tr>
 <tr><td>4. Sort</td><td>It looks for my words in the titles and puts each story under one topic.</td></tr>
@@ -100,7 +100,7 @@ The other questions, and their answers:
 <tr><th width="280" align="left">Question</th><th width="560" align="left">Answer</th></tr>
 <tr><td>Why look for whole words?</td><td>Because "AI" is also hidden in <i>repair</i>. <a href="docs/EXPERIMENTS.md#does-it-matter-if-a-keyword-sits-inside-another-word">42 of 179 hits</a> were only a piece of another word.</td></tr>
 <tr><td>Is it fast?</td><td><a href="docs/EXPERIMENTS.md#how-many-stories-should-it-download-at-the-same-time">1.3 seconds</a> for 150 stories. One after the other takes 26.8 seconds.</td></tr>
-<tr><td>Is it on time?</td><td>No. GitHub started it <a href="docs/EXPERIMENTS.md#how-late-does-github-start-a-planned-run">seven hours late</a>. Now it tries every hour. I still have to see how well this works.</td></tr>
+<tr><td>Is it on time?</td><td>No. GitHub started it <a href="docs/EXPERIMENTS.md#how-late-does-github-start-a-planned-run">seven hours late</a>. Now the digest is written at night. On all five days I checked, GitHub was ready before 6:00.</td></tr>
 </table>
 
 **Be careful with these numbers.** They come from one single day. All tables: [experiments](docs/EXPERIMENTS.md).
@@ -184,7 +184,7 @@ The path of the project, with its wrong turns, is already written down:
 ## 🚧 What is left
 
 - **My parts** in the table above. They come first.
-- **Time:** GitHub promises no exact time. The hourly tries have to be watched for some days.
+- **Time:** GitHub promises no exact time. Before, the digest came after noon. The new plan, at night, has to be watched for some days.
 - **Only titles:** a good story with a strange title is missed.
 - **Only one day measured:** more saved days would make the results stronger.
 

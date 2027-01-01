@@ -81,6 +81,20 @@ The list of runs on GitHub shows when each one really began. All times are Berli
 <tr><td>08:47</td><td>15:48</td><td>7 hours 1 minute</td></tr>
 </table>
 
-A morning message in the afternoon is useless. Now there is one attempt every hour from 00:17 to 10:17. The
-first one that really starts after 6:00 sends the digest, and all others stop. With a delay of seven hours,
-the message would come at about 07:17. Two runs on one day prove little, so this has to be watched.
+A morning message in the afternoon is useless. So the next plan had one attempt every hour, from 00:17 to 10:17,
+and the first one that started after 6:00 should send the digest.
+
+**That plan failed.** GitHub did not start eleven attempts a day, but only two:
+
+<table>
+<tr><th width="180" align="left">Day</th><th width="330" align="left">First start</th><th width="330" align="left">Second start</th></tr>
+<tr><td>28 December</td><td>03:52</td><td>12:39</td></tr>
+<tr><td>29 December</td><td>05:40</td><td>14:36</td></tr>
+<tr><td>30 December</td><td>04:32</td><td>12:56</td></tr>
+<tr><td>31 December</td><td>04:43</td><td>13:24</td></tr>
+<tr><td>1 January</td><td>04:49</td><td>not yet at 12:00</td></tr>
+</table>
+
+The first start was always before 6:00, so it did nothing, and the second one came after noon. Now the digest may be
+sent from 3:00 on, and the message makes no sound. On all five days it would have been on the phone before 6:00.
+The second start is the safety net. Five days are a good sign and no promise.

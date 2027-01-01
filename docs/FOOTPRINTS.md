@@ -29,7 +29,7 @@ All of them: [defects](DEFECTS.md)
 
 <table>
 <tr><th width="180" align="left">Situation</th><th width="330" align="left">Before</th><th width="330" align="left">Now</th></tr>
-<tr><td>GitHub is hours late</td><td>the morning message comes in the afternoon</td><td>one attempt every hour, and the first one after 6:00 sends</td></tr>
+<tr><td>GitHub is hours late</td><td>the morning message comes in the afternoon</td><td>written at night and sent without a sound, so it waits on the phone</td></tr>
 <tr><td>Several runs start</td><td>several messages</td><td>the others see that today is done</td></tr>
 <tr><td>One story cannot be loaded</td><td>no message</td><td>one story less</td></tr>
 <tr><td>The memory file is damaged</td><td>every run fails</td><td>old stories may come once more</td></tr>

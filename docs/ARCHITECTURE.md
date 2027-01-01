@@ -46,7 +46,7 @@ the same stories.
 
 ```mermaid
 flowchart TD
-  S[one run every hour] --> Q{Is it 6:00 or later?}
+  S[GitHub starts a run] --> Q{Is it 3:00 or later?}
   Q -- no --> OK2[stop, nothing to do]
   Q -- yes --> Z{Already sent today?}
   Z -- yes --> OK2
@@ -69,7 +69,7 @@ flowchart TD
   class P,K,W,S calm
 ```
 
-A red run is not the end: one hour later the next one tries again.
+A red run is not the end: the next start tries again.
 
 ## The memory
 

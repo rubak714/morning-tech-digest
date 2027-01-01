@@ -28,5 +28,5 @@ Windows, with Python 3.11 and 3.13.
 ## Not tested yet
 
 - a message in a real Telegram chat
-- the new plan with one attempt every hour
+- the new plan with a digest at night
 - saving the memory on GitHub, because that happens only after a real send

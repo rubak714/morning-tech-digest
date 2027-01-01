@@ -17,7 +17,8 @@ Real defects of this project. Before each one was found, everything looked fine.
 
 <table>
 <tr><th width="180" align="left">Defect</th><th width="330" align="left">How it was found</th><th width="330" align="left">What changed</th></tr>
-<tr><td>The morning runs came in the afternoon</td><td>the list of runs, <a href="EXPERIMENTS.md#how-late-does-github-start-a-planned-run">seven hours late</a></td><td>one attempt every hour, and only the first one after 6:00 sends</td></tr>
+<tr><td>The morning runs came in the afternoon</td><td>the list of runs, <a href="EXPERIMENTS.md#how-late-does-github-start-a-planned-run">seven hours late</a></td><td>more attempts</td></tr>
+<tr><td>More attempts did not help</td><td>five days of runs: GitHub started two of eleven, one before 6:00 and one after noon</td><td>the digest may be sent from 3:00 on, without a sound</td></tr>
 <tr><td>One story that failed to load stopped the whole digest</td><td>asking what happens if one of 150 downloads fails</td><td>that story is skipped, and the log says so</td></tr>
 <tr><td>A damaged memory file stopped every later run</td><td>cutting the file in half on purpose</td><td>it starts again with an empty memory</td></tr>
 <tr><td>A misspelled setting ended in a Python error message</td><td>misspelling one on purpose</td><td>the message names the setting</td></tr>
