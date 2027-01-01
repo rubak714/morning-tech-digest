@@ -234,6 +234,7 @@ def send(token, chat_id, message):
             "text": message,
             "parse_mode": "HTML",
             "link_preview_options": {"is_disabled": True},
+            "disable_notification": True,  # it may arrive at night
         },
     )
 

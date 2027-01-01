@@ -323,3 +323,9 @@ def test_keyword_counts_put_the_useful_ones_first():
     counts = digest.count_keywords(stories, CONFIG)
     assert list(counts["AI"].items()) == [("LLM", 2), ("AI", 1), ("machine learning", 0)]
     assert counts["Code"] == {"C++": 0}
+
+
+def test_message_arrives_without_a_sound(network):
+    network[0].append({"ok": True})
+    digest.send("t", "1", "hi")
+    assert digest.json.loads(network[1][0].data)["disable_notification"] is True
